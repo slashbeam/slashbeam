@@ -1,0 +1,280 @@
+/* One screen that the beam divides: LaTeX source in the dark, the finished page in the light. Scrolling moves the beam all the way, so that the
+   screen has the colour of what follows, and from there on it's a single page without an edge in it. Towards its end it gets dark again. */
+@font-face { font-family: 'Hanken Grotesk'; src: url('fonts/hanken-grotesk.woff2'); font-weight: 100 900; font-display: swap; unicode-range: U+0-FF, U+131, U+152-153, U+2000-206F, U+20AC, U+2212; }
+@font-face { font-family: 'Hanken Grotesk'; src: url('fonts/hanken-grotesk-ext.woff2'); font-weight: 100 900; font-display: swap; unicode-range: U+100-130, U+132-151, U+154-2AF, U+1E00-1EFF; }
+@font-face { font-family: 'Commit Mono'; src: url('fonts/commit-mono.woff2'); font-display: swap; }
+@font-face { font-family: 'Latin Modern Title'; src: url('fonts/latin-modern-17.woff2'); font-display: swap; }
+@font-face { font-family: 'Latin Modern'; src: url('fonts/latin-modern-12.woff2'); font-display: swap; }
+@font-face { font-family: Amiri; src: url('fonts/amiri.woff2'); font-display: swap; unicode-range: U+600-6FF; }
+
+/* The colours that change on the way. They have to be known as colours to do that smoothly. */
+@property --ground { syntax: '<color>'; inherits: true; initial-value: #fff; }
+@property --ink { syntax: '<color>'; inherits: true; initial-value: #141414; }
+@property --soft { syntax: '<color>'; inherits: true; initial-value: #65625d; }
+@property --line { syntax: '<color>'; inherits: true; initial-value: #dddddd; }
+@property --command { syntax: '<color>'; inherits: true; initial-value: #7a5c00; }
+
+:root {
+  color-scheme: light dark;
+  --night: #1a1918;
+  --cream: #f3f1ee;
+  --black: #141414;
+  --gold: #f6c85f;
+  --ground: light-dark(#fff, #1a1918);
+  --ink: light-dark(#141414, #f3f1ee);
+  --soft: light-dark(#65625d, #a8a49d);
+  --line: light-dark(rgb(20 20 20 / .13), rgb(255 255 255 / .14));
+  --command: light-dark(#7a5c00, #f6c85f);
+  --shine: light-dark(rgb(246 200 95 / .24), rgb(246 200 95 / .14));
+  --edge: clamp(22px, 6.5vw, 116px);
+  --wide: min(1280px, 100% - 2 * var(--edge));
+  --sans: 'Hanken Grotesk', 'Segoe UI', system-ui, sans-serif;
+  /* The text changes while the ground is halfway. If both took as long, it would be gone for a moment. */
+  --turn: .12s linear .24s;
+  transition: --ground 1s, --line 1s, --ink var(--turn), --soft var(--turn), --command var(--turn);
+}
+:root.dusk { color-scheme: dark; }
+@view-transition { navigation: auto; }
+
+* { box-sizing: border-box; margin: 0; }
+html { -webkit-text-size-adjust: 100%; }
+body { background: var(--ground); color: var(--ink); font: 400 19px/1.6 var(--sans); -webkit-font-smoothing: antialiased; }
+main { overflow-x: clip; }
+:lang(ar) { letter-spacing: 0 !important; }
+a { color: inherit; text-underline-offset: .2em; text-decoration-thickness: 1px; }
+:focus-visible { outline: 2px solid var(--gold); outline-offset: 4px; border-radius: 4px; }
+::selection { background: rgb(246 200 95 / .45); }
+[hidden] { display: none !important; }
+
+.logo { display: block; height: 22px; width: auto; fill: currentColor; }
+.logo .gold { fill: var(--gold); }
+nav { display: flex; gap: 22px; font-size: 15px; }
+nav a { text-decoration: none; opacity: .62; }
+nav a:hover, nav a[aria-current] { opacity: 1; }
+
+/* The first screen. Both sheets hold the same words at the same places, and the beam decides which of them shows. It stays in place while --passed goes from 0 to 1. */
+.hero { --beam: 50%; --passed: 0; --unit: min(1vw, 1.62svh); --block: calc(66 * var(--unit)); height: 180svh; }
+.stage { position: sticky; top: 0; height: 100svh; min-height: 560px; overflow: hidden; }
+.sheet { position: absolute; inset: 0; display: flex; flex-direction: column; padding: 0 var(--edge); }
+.source { background: var(--night); color: var(--cream); clip-path: inset(0 calc(100% - var(--beam)) 0 0); }
+.page { background: #fff; color: var(--black); clip-path: inset(0 0 0 var(--beam)); }
+[dir=rtl] .source { clip-path: inset(0 0 0 calc(100% - var(--beam))); }
+[dir=rtl] .page { clip-path: inset(0 var(--beam) 0 0); }
+.source :is(.set, .set *), .page .tex { visibility: hidden; }
+/* The side that is about to go has no edge at the bottom, even if somebody scrolls faster than the beam. */
+.sheet { --rest: calc(100% - max(0, var(--passed) - .8) * 200svh); }
+@media (prefers-color-scheme: light) { .source { mask-image: linear-gradient(#000 var(--rest), transparent); } }
+@media (prefers-color-scheme: dark) { .page { mask-image: linear-gradient(#000 var(--rest), transparent); } }
+/* The beam throws some of its light into the dark. */
+.source::after { content: ''; position: absolute; inset-block: 0; inset-inline-end: calc(100% - var(--beam)); width: min(30vw, 420px); background: linear-gradient(to left, rgb(246 200 95 / .13), rgb(246 200 95 / .03) 45%, transparent); opacity: calc(1.6 - 1.6 * var(--passed)); pointer-events: none; }
+[dir=rtl] .source::after { background: linear-gradient(to right, rgb(246 200 95 / .13), rgb(246 200 95 / .03) 45%, transparent); }
+
+.beam { position: absolute; inset-block: 0; inset-inline-start: var(--beam); width: 44px; margin-inline-start: -22px; opacity: calc(8 - 8 * var(--passed)); cursor: col-resize; touch-action: pan-y; outline: none; }
+.beam::before { content: ''; position: absolute; inset: 0 20px; background: var(--gold); }
+.beam::after { content: ''; position: absolute; inset: 0 7px; border: solid var(--gold); border-width: 4px 0; }
+.beam:focus-visible::before { inset-inline: 18px; }
+
+header { display: flex; flex: none; align-items: center; gap: 30px; height: 84px; }
+header nav { margin-inline-start: auto; }
+.help { margin-inline-start: auto; font-size: 15px; text-decoration: none; }
+.help + nav { margin-inline-start: 0; }
+.sheet .text, .hero .get { width: var(--block); max-width: 100%; margin: auto; }
+.sheet .text { padding-block: 2svh; }
+.hero .get { margin-block: 0 calc(20px + 4.5svh); }
+.tex { font-family: 'Commit Mono', Consolas, monospace; font-variant-ligatures: none; }
+.tex em { color: var(--gold); font-style: normal; }
+.set { font-family: 'Latin Modern', Amiri, Georgia, serif; }
+.word { display: inline-grid; align-items: baseline; white-space: nowrap; }
+.word > * { grid-area: 1 / 1; }
+.row { display: block; }
+.row .word:last-child .tex { width: 0; } /* nothing comes after it, so it can be longer */
+
+.line { font-size: clamp(14px, calc(2 * var(--unit)), 30px); line-height: 1.5; }
+.headline { margin-inline-start: calc(-.4 * var(--unit)); font-size: clamp(39px, calc(6.3 * var(--unit)), 112px); font-weight: 400; line-height: 1.08; }
+.headline .set { font-family: 'Latin Modern Title', Amiri, Georgia, serif; }
+.headline .tex { font-size: .72em; }
+.lead { max-width: 35em; margin-top: calc(1.6 * var(--unit)); font-size: clamp(16.5px, calc(1.72 * var(--unit)), 27px); line-height: 1.5; }
+.lead .tex { font-size: .72em; }
+.formula { display: grid; align-items: center; width: fit-content; margin-top: calc(2.2 * var(--unit)); }
+.formula > * { grid-area: 1 / 1; }
+.formula .tex { font-size: clamp(12px, calc(1.35 * var(--unit)), 20px); white-space: nowrap; }
+.formula img { width: auto; height: clamp(46px, calc(5 * var(--unit)), 78px); }
+.latex { font-family: 'Latin Modern Title', serif; white-space: nowrap; }
+.latex :is(i, b) { position: relative; font-style: normal; font-weight: 400; text-transform: uppercase; }
+.latex i { top: -.22em; margin: 0 -.13em 0 -.34em; font-size: .72em; }
+.latex b { top: .21em; margin: 0 -.12em 0 -.16em; }
+
+/* In Arabic, the source still runs from left to right within a command, and Arabic letters need more room. */
+:lang(fr) .headline { font-size: clamp(35px, calc(5.7 * var(--unit)), 102px); }
+:lang(ar) .headline { font-size: clamp(40px, calc(6.8 * var(--unit)), 118px); line-height: 1.35; }
+:lang(ar) .tex { font-family: 'Commit Mono', 'Segoe UI', system-ui, monospace; }
+:lang(ar) .lead { line-height: 1.75; font-size: clamp(18px, calc(1.95 * var(--unit)), 30px); }
+:lang(ar) .lead .tex { font-size: .66em; }
+.tex em, .line .tex, .formula .tex { unicode-bidi: isolate; direction: ltr; }
+
+.get { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 24px; }
+.button { display: inline-flex; align-items: center; height: 54px; padding: 0 28px; border: 0; border-radius: 27px; background: var(--gold); color: var(--black); font: 600 17px var(--sans); text-decoration: none; white-space: nowrap; cursor: pointer; transition: background .15s, translate .15s; }
+.button:hover { background: #ffd97d; }
+.button.plain { background: none; box-shadow: inset 0 0 0 1px var(--line); color: var(--ink); font-weight: 500; }
+.button.plain:hover { box-shadow: inset 0 0 0 1px var(--gold); }
+.button:active { translate: 0 1px; }
+.needs, .phone { color: var(--soft); font-size: 15px; line-height: 1.4; }
+.source :is(.needs, .phone) { color: #a8a49d; }
+.page :is(.needs, .phone) { color: #65625d; }
+.phone { display: none; }
+@media (hover: none) and (pointer: coarse) {
+  .get > .button, .needs { display: none; }
+  .phone { display: block; }
+}
+
+/* What it looks like. */
+.app { width: min(1280px, 92vw); margin: clamp(30px, 6vh, 70px) auto 0; }
+.app img { display: block; width: 100%; height: auto; border-radius: clamp(8px, 1vw, 14px); box-shadow: 0 0 0 1px light-dark(rgb(20 20 20 / .1), rgb(255 255 255 / .12)), 0 40px 90px -20px light-dark(rgb(20 20 20 / .28), rgb(0 0 0 / .7)); }
+.app figcaption { margin-top: 30px; color: var(--soft); font-size: 17px; }
+
+/* What it does. The second column starts further down, so one thing leads to the next. The beam goes on between them, as far as somebody has read, and throws its light on both sides. */
+h2 { font-size: clamp(28px, 3.1vw, 44px); font-weight: 600; line-height: 1.14; letter-spacing: -.022em; text-wrap: balance; }
+.parts { --shift: clamp(110px, 13vw, 210px); --drawn: 1; position: relative; display: grid; grid-template-columns: 1fr 1fr; gap: clamp(100px, 17vh, 190px) clamp(48px, 10vw, 170px); width: var(--wide); margin: clamp(130px, 23vh, 240px) auto 0; padding-bottom: var(--shift); }
+.parts article { position: relative; }
+.parts article:nth-child(even) { translate: 0 var(--shift); }
+.parts::before { content: ''; position: absolute; inset: -50vh calc(50% - 50vw); background: radial-gradient(min(620px, 44vw) 46vh at 50% calc(50vh + var(--drawn) * (100% - 100vh)), var(--shine), transparent); pointer-events: none; }
+.parts::after { content: ''; position: absolute; top: 0; left: calc(50% - 14px); width: 28px; height: calc(var(--drawn) * 100%); border: solid var(--gold); border-width: 3px 0; background: linear-gradient(var(--gold), var(--gold)) center / 3px 100% no-repeat; }
+.parts article > p { max-width: 31em; margin-top: 14px; color: var(--soft); font-size: clamp(17px, 1.3vw, 19.5px); }
+.figure { display: flex; flex-direction: column; justify-content: center; height: clamp(270px, 25vw, 350px); margin-bottom: 34px; user-select: none; }
+
+.caret { position: relative; display: inline-block; width: 0; height: 1.15em; vertical-align: -.22em; }
+.caret::before { content: ''; position: absolute; inset: 0 auto 0 -1px; width: 2px; background: var(--pen, var(--gold)); }
+.caret b { position: absolute; bottom: 100%; left: -1px; padding: 0 8px; border-radius: 9px 9px 9px 0; background: var(--pen, var(--gold)); color: light-dark(#fff, #1a1918); font: 600 13px/20px var(--sans); }
+.caret:not([style], :has(b)) { animation: blink 1.15s steps(1) infinite; }
+@keyframes blink { 50% { opacity: 0; } }
+.writing { font: clamp(15px, 1.5vw, 24px)/2.6 'Commit Mono', 'Segoe UI', monospace; font-variant-ligatures: none; white-space: nowrap; }
+.writing em { color: var(--command); font-style: normal; direction: ltr; unicode-bidi: isolate; }
+.writing p:nth-child(1) b { color: var(--night); }
+.writing p:nth-child(2) { --pen: light-dark(#2f7d46, #7fcf95); }
+.writing p:nth-child(3) { --pen: light-dark(#b3246a, #f58fbe); }
+.typed { display: inline-block; overflow: clip; vertical-align: bottom; }
+.waiting .typed { width: 0; }
+.seen .typed { width: auto; animation: type 1.7s steps(13) backwards; }
+.seen p:nth-child(2) .typed { animation-delay: .7s; }
+.seen p:nth-child(3) .typed { animation-delay: 1.5s; }
+@keyframes type { from { width: 0; } to { width: var(--width); } }
+
+.icon { flex: none; width: 1.25em; height: 1.25em; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linejoin: round; }
+.folder { max-width: 470px; font-size: clamp(17px, 1.32vw, 20px); }
+.folder :is(p, li) { display: flex; align-items: center; gap: 12px; height: 2.5em; }
+.folder ul { margin: 0; padding: 0; padding-inline-start: 1.9em; list-style: none; }
+.folder .icon { color: var(--soft); }
+.folder strong { font-weight: 600; }
+.folder li:first-child { position: relative; font-weight: 500; }
+.folder li:first-child::before { content: ''; position: absolute; inset-block: .55em; inset-inline-start: -.75em; width: 3px; background: var(--gold); }
+.folder time { margin-inline-start: auto; color: var(--soft); font-size: .82em; font-weight: 400; }
+
+.packages p { font: clamp(15px, 1.22vw, 19px)/1.85 'Latin Modern', Georgia, serif; color: var(--soft); text-align: justify; }
+.packages { justify-content: flex-start; overflow: hidden; mask-image: linear-gradient(transparent, #000 25%, #000 55%, transparent); }
+.packages strong { color: var(--ink); font-weight: 400; }
+
+.greeting { gap: .1em; font: clamp(48px, 5.6vw, 92px)/1.22 'Latin Modern Title', Amiri, serif; }
+.greeting [lang=fr] { padding-inline-start: 1.15em; }
+.greeting [lang=ar] { padding-inline-end: .35em; font-size: 1.12em; line-height: 1.3; }
+.greeting .caret { height: .98em; margin-inline-start: .12em; vertical-align: -.17em; }
+.greeting .caret::before { width: 4px; }
+
+/* What it doesn't do. This is where it gets dark. */
+.leaving { width: var(--wide); margin: clamp(170px, 30vh, 320px) auto 0; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 20px clamp(32px, 6vw, 100px); }
+dl > div { padding: 22px 0; border-top: 1px solid var(--line); }
+dl > div:first-child { padding-top: 0; border: 0; }
+dt { font-size: 21px; font-weight: 600; letter-spacing: -.01em; }
+dd { max-width: 34em; margin-top: 2px; color: var(--soft); }
+dl > div:last-child dt { color: var(--command); }
+
+/* And how to get it. */
+.end { display: flex; flex-direction: column; align-items: center; gap: 26px; margin: clamp(120px, 23vh, 250px) auto 0; padding: 0 var(--edge); text-align: center; }
+.end h2, h1 { font-size: clamp(38px, 5.4vw, 76px); font-weight: 600; line-height: 1.1; letter-spacing: -.025em; }
+:is(.end h2, h1) .caret { height: 1.02em; margin-inline-start: .1em; vertical-align: -.16em; }
+:is(.end h2, h1) .caret::before { width: max(3px, .045em); }
+.end .get { flex-direction: column; }
+.hint { max-width: 35em; margin-top: 10px; color: var(--soft); font-size: 15px; }
+@media (hover: none) and (pointer: coarse) { .hint { display: none; } }
+
+footer { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 34px; margin-top: clamp(130px, 24vh, 250px); padding: 0 var(--edge) 44px; font-size: 15px; }
+footer > a { color: var(--soft); text-decoration: none; }
+footer > a:hover { color: var(--ink); }
+footer nav { margin-inline-start: auto; }
+
+/* How to reach somebody, and what to try before. */
+.support > header { padding: 0 var(--edge); }
+.support main { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); align-items: start; gap: 90px clamp(48px, 9vw, 150px); width: var(--wide); margin: clamp(40px, 10vh, 110px) auto 0; }
+.support h2 { margin-top: 56px; font-size: 21px; letter-spacing: -.01em; }
+.support .lead { max-width: 24em; margin-top: 18px; color: var(--soft); font: 400 clamp(18px, 1.55vw, 22px)/1.55 var(--sans); }
+.address { margin-top: clamp(30px, 5vh, 50px); font: clamp(25px, 2.75vw, 40px)/1.3 'Latin Modern Title', Georgia, serif; }
+.address a { padding-bottom: .08em; border-bottom: 2px solid var(--gold); text-decoration: none; }
+.ways { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+.write :is(ul, h2 + p, h2 + p + p) { max-width: 33em; margin-top: 10px; padding: 0; color: var(--soft); font-size: 18px; list-style: none; }
+.write li + li { margin-top: 6px; }
+.write p a:not(.button) { color: var(--ink); }
+.answers h2 { margin: .55em 0 26px; font-size: clamp(26px, 2.5vw, 36px); letter-spacing: -.02em; }
+details { interpolate-size: allow-keywords; border-top: 1px solid var(--line); }
+details:last-child { border-bottom: 1px solid var(--line); }
+summary { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 21px 0; font-weight: 600; line-height: 1.4; list-style: none; cursor: pointer; }
+summary::-webkit-details-marker { display: none; }
+summary::after { content: ''; flex: none; width: 3px; height: 20px; margin-inline-end: 9px; background: var(--gold); transition: rotate .3s; }
+[open] > summary::after { rotate: 90deg; }
+details::details-content { height: 0; overflow: clip; transition: height .35s, content-visibility .35s allow-discrete; }
+details[open]::details-content { height: auto; }
+details p { max-width: 36em; padding: 0 44px 26px 0; color: var(--soft); font-size: 18px; }
+[dir=rtl] details p { padding: 0 0 26px 44px; }
+
+/* The page for invitations, and the one for addresses that don't exist. */
+.join { min-height: 100svh; background: var(--night); color: var(--cream); color-scheme: dark; }
+.join main { max-width: 720px; margin: 0 auto; padding: 40px clamp(22px, 6vw, 40px) 60px; }
+.join .logo { height: 22px; margin-bottom: clamp(60px, 15vh, 150px); }
+.join h1 { font-size: clamp(34px, 6vw, 56px); font-weight: 600; line-height: 1.1; letter-spacing: -.025em; text-wrap: balance; }
+.join .lead { max-width: none; margin-top: 18px; color: #bdb9b2; font: 400 20px/1.55 var(--sans); }
+.join ol { display: grid; gap: 40px; margin-top: 56px; padding: 0; list-style: none; counter-reset: step; }
+.join li { display: grid; grid-template-columns: 46px 1fr auto; align-items: center; gap: 2px 0; counter-increment: step; }
+.join li::before { content: counter(step); grid-row: 1 / 3; align-self: start; color: var(--gold); font: 30px/1.25 'Latin Modern Title', serif; }
+.join li h2 { font-size: 21px; letter-spacing: -.01em; }
+.join li p, .join .row p, .secret { color: #a8a49d; font-size: 16px; line-height: 1.5; }
+.join li p { grid-column: 2; }
+.join li .button { grid-area: 1 / 3 / 3; margin-inline-start: 24px; }
+.join .row { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 24px; margin-top: 56px; }
+.join .row p { flex: 1 1 300px; }
+.join .row button { height: 44px; padding: 0 20px; border: 1px solid rgb(255 255 255 / .22); border-radius: 22px; background: none; color: inherit; font: 500 16px var(--sans); cursor: pointer; }
+.join .row button:hover { border-color: var(--gold); }
+.secret { margin-top: 56px; padding-top: 24px; border-top: 1px solid rgb(255 255 255 / .12); font-size: 15px; }
+.join main > div:not(.row) + div { margin-top: 44px; }
+
+@media (max-width: 760px) {
+  .hero { height: 150svh; }
+  header { gap: 18px; height: 68px; }
+  nav { gap: 15px; font-size: 14px; }
+  .help { font-size: 14px; }
+  .logo { height: 19px; }
+  .leaving, .parts, .support main { grid-template-columns: 1fr; }
+  .parts { --shift: 0px; }
+  .parts::after { display: none; }
+  .figure { height: auto; min-height: 210px; margin-bottom: 26px; }
+  .packages { height: 230px; }
+  .writing { font-size: min(15px, 3.7vw); }
+  /* The left part of it, large enough to see something. */
+  .app { width: auto; margin-inline: 0; overflow: hidden; padding: 0 0 50px var(--edge); }
+  [dir=rtl] .app { padding: 0 var(--edge) 50px 0; }
+  .app img { width: 210vw; max-width: none; }
+  .headline .word { margin-inline-end: .04em; }
+  .formula .tex { font-size: min(11px, 2.3vw); }
+  footer nav { margin-inline-start: 0; }
+  .join li { grid-template-columns: 40px 1fr; }
+  .join li .button { grid-area: 3 / 2; justify-self: start; margin: 14px 0 0; }
+}
+@media (max-width: 480px) {
+  .sheet .help { display: none; } /* it's at the end of the page, too */
+  .sheet nav { margin-inline-start: auto; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root, details::details-content, summary::after { transition: none; }
+  @view-transition { navigation: none; }
+  .hero { height: auto; }
+  .stage { position: relative; }
+  .caret { animation: none !important; }
+}

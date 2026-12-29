@@ -1,0 +1,232 @@
+// Everything the website says, in its three languages. build.js puts it into the pages.
+//
+// The text at the top is there twice, as LaTeX source and as the finished page. Where those differ, a word is [source, page].
+// In `writing`, what stands between | is just being typed, by one after the other of the three people.
+// In `support`, something like {Share} is what the app calls it in that language. build.js looks that up in the app itself.
+
+const LATEX = end => [`\\LaTeX{}${end}\\\\`, `LaTeX${end}`]
+
+export default {
+  en: {
+    name: 'English',
+    title: 'Slashbeam: write together in LaTeX, on your own computers',
+    description: 'A free LaTeX editor for Windows. It works without the internet, LaTeX is included, and people share projects directly, with no server in between.',
+    headline: [['Write', 'together', 'in', LATEX(',')], ['on', 'your', 'own', 'computers.']],
+    lead: 'Slashbeam is an app, not a website. Your files stay in a normal folder, the PDF is made without the internet, and changes go straight from one person to the next. It’s free, for as many people as you like.',
+    slider: 'Between the LaTeX source and the finished page',
+    download: 'Download for Windows',
+    needs: 'Windows 10 or 11. The Mac version isn’t ready yet.',
+    phone: 'Slashbeam runs on Windows 10 and 11. Open slashbeam.com on your computer to get it.',
+    picture: 'Three people writing a paper in Slashbeam: the files, the LaTeX text with two other cursors in it, and the finished page.',
+    caption: 'You write on one side, and the finished pages follow on the other.',
+    parts: [
+      ['Together, without accounts', 'Send somebody a link. They ask to join, and you choose whether they can read or edit. You see each other’s words appear as they’re written. Changes are encrypted and go directly between your computers. No server reads along, and none has to be paid for.'],
+      ['Your files stay files', 'A project is a normal folder. Open the LaTeX you already have, even a single file. Other programs can work on it at the same time. And without the internet, nothing changes for you.'],
+      ['LaTeX is already in it', 'There’s nothing to install first. More than 4,000 packages come along, and whatever else a document asks for is fetched once. If your computer has a LaTeX already, Slashbeam uses that.'],
+      ['English, French, Arabic', 'The app speaks all three. Arabic runs from right to left, in the text and in the PDF, or stays as you know it from LaTeX if you prefer.']
+    ],
+    people: ['Ana', 'Ben', 'Cleo'],
+    writing: ['\\section{|Results|}', 'The way |the frequency rises|', 'tells us |how heavy| the two were.'],
+    folder: ['Thesis', ['main.tex', 'just now'], ['references.bib', 'yesterday'], ['chapters/', 'on Monday'], ['figures/', 'last week'], ['main.pdf', 'just now']],
+    leaving: ['What leaves your computer', [
+      ['Your changes', 'Encrypted, and only to the people in the project.'],
+      ['Your internet address', 'Computers find each other through Hyperswarm, a public network. It sees their addresses, but not who you are or what you write.'],
+      ['Requests for packages', 'When a document needs one that isn’t in the app, it comes from CTAN, LaTeX’s own archive.'],
+      ['A look for news', 'Once a day, the app asks this website for the number of its newest version.'],
+      ['Nothing else', 'No account, no statistics, no advertising.']
+    ]],
+    end: ['Start writing', 'Slashbeam is new, and its maker isn’t registered with Microsoft yet. So Windows may stop the first start with a warning. Choose “More info”, and then “Run anyway”.'],
+    licences: 'Licences',
+    support: {
+      name: 'Support',
+      description: 'How to reach the people behind Slashbeam, and answers to what is asked most.',
+      heading: 'Write to us',
+      lead: 'Something doesn’t work, or something is missing? A few words are enough.',
+      write: 'Write an email',
+      copy: 'Copy address',
+      copied: 'Copied',
+      mail: 'What I did:\n\n\nWhat happened:\n\n\nMy version (it’s in the settings):\n',
+      tips: ['It helps us to know', ['what you did just before,', 'what happened, and what you expected,', 'your version, which is at the bottom of “{Settings}”,', 'and if it’s about the PDF, what LaTeX said. The menu of the project has that, under “{Read everything LaTeX said}”.']],
+      open: ['Rather in public?', 'On GitHub, others can see it and join in. That takes a free account there. Leave out whatever is private.', 'Problems and ideas on GitHub'],
+      answers: ['Maybe it’s one of these', [
+        ['Windows warns me at the first start', 'Slashbeam is new, and its maker isn’t registered with Microsoft yet. Choose “More info”, and then “Run anyway”.'],
+        ['My changes don’t reach the others', 'They go straight from one computer to the next. So both have to be online with Slashbeam running, even if its window is closed. In some networks, such as those of companies, computers can’t reach each other directly. Then open “{Share}”, and pick a shared folder under “{Never online at the same time?}”. Everyone in the project does that once.'],
+        ['I asked to join, and nothing happens', 'Somebody who can edit the project has to let you in, while you’re both online with Slashbeam running. Until then, it goes on asking by itself. If you click on the project that is waiting, you can send them an email, too.'],
+        ['Where are my files?', 'In a normal folder. What you start in Slashbeam is in the folder “Slashbeam” in your documents, and what you opened stays where it was. “{Show in folder}”, in the menu of a project, takes you there.'],
+        ['I’ve lost some text', 'Ctrl+Z takes back what you’ve just done. For everything before that, the menu of the project has “{Earlier versions…}”. Deleted files are in the Recycle Bin.'],
+        ['LaTeX doesn’t find a font or a package', 'Packages come by themselves, as soon as you’re online. For a font, click on the + next to your files, and choose “{Add a font…}”.'],
+        ['It asks whether it may start programs', 'Some packages, like minted, need other programs. But then the text could start any program on your computer. Only allow it if you trust everyone who writes in the project.'],
+        ['How do I get the next version?', 'Slashbeam looks once a day, and says so on its first screen when there is one. Download it here, and install it over the one you have. Your projects aren’t touched.']
+      ]]
+    },
+    join: {
+      title: 'An invitation to a LaTeX project',
+      named: 'You’re invited to “{}”',
+      unnamed: 'You’re invited to a project',
+      lead: 'Somebody would like to write a LaTeX document with you, in Slashbeam.',
+      get: ['Get Slashbeam', 'If you don’t have it yet. It’s free, and there’s no account.'],
+      open: ['Open the invitation', 'Your browser asks whether it may open Slashbeam. There, somebody in the project lets you in.'],
+      button: 'Open in Slashbeam',
+      stuck: 'Nothing happens? Copy the invitation, and choose “Join” in Slashbeam.',
+      copy: 'Copy invitation',
+      copied: 'Copied',
+      phone: 'Slashbeam runs on Windows computers. Send this invitation to yourself, and open it there.',
+      secret: 'With this link you can only ask to join. What follows the # stays in your browser, so this website never gets to see it.',
+      broken: 'This invitation isn’t complete',
+      again: 'Ask for the link once more, and copy all of it.'
+    },
+    missing: ['There’s nothing here', 'Go to the start']
+  },
+
+  fr: { // with a space that doesn't break before : ; ? ! and inside of « »
+    name: 'Français',
+    title: 'Slashbeam : écrire ensemble en LaTeX, chacun sur son ordinateur',
+    description: 'Un éditeur LaTeX gratuit pour Windows. Il marche sans internet, LaTeX est inclus, et les projets se partagent directement, sans serveur entre les deux.',
+    headline: [['Écrivez', 'ensemble', 'en', LATEX(',')], ['chacun', 'sur', 'son', 'ordinateur.']],
+    lead: 'Slashbeam est une application, pas un site web. Vos fichiers restent dans un dossier normal, le PDF se fait sans internet, et les modifications passent directement d’une personne à l’autre. C’est gratuit, pour autant de personnes que vous voulez.',
+    slider: 'Entre le code LaTeX et la page finie',
+    download: 'Télécharger pour Windows',
+    needs: 'Windows 10 ou 11. La version Mac n’est pas encore prête.',
+    phone: 'Slashbeam fonctionne sur Windows 10 et 11. Ouvrez slashbeam.com sur votre ordinateur pour l’obtenir.',
+    picture: 'Trois personnes écrivent un article dans Slashbeam : les fichiers, le texte LaTeX avec deux autres curseurs, et la page finie.',
+    caption: 'Vous écrivez d’un côté, et les pages finies suivent de l’autre.',
+    parts: [
+      ['Ensemble, sans compte', 'Envoyez un lien à quelqu’un. Cette personne demande à entrer, et vous choisissez si elle peut lire ou modifier. Chacun voit les mots des autres apparaître à mesure qu’ils s’écrivent. Les modifications sont chiffrées et passent directement d’un ordinateur à l’autre. Aucun serveur ne lit, et il n’y en a aucun à payer.'],
+      ['Vos fichiers restent des fichiers', 'Un projet est un dossier normal. Ouvrez vos documents LaTeX existants, même un seul fichier. D’autres programmes peuvent y travailler en même temps. Et sans internet, rien ne change pour vous.'],
+      ['LaTeX est déjà dedans', 'Rien à installer avant. Plus de 4 000 extensions sont incluses, et ce qu’un document demande en plus est récupéré une seule fois. Si votre ordinateur a déjà un LaTeX, Slashbeam s’en sert.'],
+      ['Anglais, français, arabe', 'L’application parle les trois. L’arabe s’écrit de droite à gauche, dans le texte comme dans le PDF, ou reste comme vous le connaissez en LaTeX si vous préférez.']
+    ],
+    people: ['Amélie', 'Yassine', 'Chloé'],
+    writing: ['\\section{|Résultats|}', 'La façon dont |la fréquence monte|', 'révèle |la masse| des deux.'],
+    folder: ['Mémoire', ['main.tex', 'à l’instant'], ['references.bib', 'hier'], ['chapitres/', 'lundi'], ['figures/', 'la semaine dernière'], ['main.pdf', 'à l’instant']],
+    leaving: ['Ce qui quitte votre ordinateur', [
+      ['Vos modifications', 'Chiffrées, et seulement vers les personnes du projet.'],
+      ['Votre adresse internet', 'Les ordinateurs se trouvent grâce à Hyperswarm, un réseau public. Il voit leurs adresses, mais pas qui vous êtes ni ce que vous écrivez.'],
+      ['Les demandes d’extensions', 'Quand un document en demande une qui n’est pas dans l’application, elle vient de CTAN, l’archive de LaTeX.'],
+      ['Un coup d’œil aux nouveautés', 'Une fois par jour, l’application demande à ce site le numéro de sa dernière version.'],
+      ['Rien d’autre', 'Pas de compte, pas de statistiques, pas de publicité.']
+    ]],
+    end: ['Commencez à écrire', 'Slashbeam est tout nouveau, et son auteur n’est pas encore enregistré auprès de Microsoft. Windows peut donc afficher un avertissement au premier lancement. Choisissez « Informations complémentaires », puis « Exécuter quand même ».'],
+    licences: 'Licences',
+    support: {
+      name: 'Aide',
+      description: 'Comment joindre les auteurs de Slashbeam, et les réponses aux questions les plus fréquentes.',
+      heading: 'Écrivez-nous',
+      lead: 'Quelque chose ne marche pas, ou il manque quelque chose ? Quelques mots suffisent.',
+      write: 'Écrire un e-mail',
+      copy: 'Copier l’adresse',
+      copied: 'Copiée',
+      mail: 'Ce que j’ai fait :\n\n\nCe qui s’est passé :\n\n\nMa version (elle est dans les réglages) :\n',
+      tips: ['Il nous est utile de savoir', ['ce que vous avez fait juste avant,', 'ce qui s’est passé, et ce que vous attendiez,', 'votre version, qui est en bas des « {Settings} »,', 'et pour un problème de PDF, ce que LaTeX a dit. C’est dans le menu du projet, sous « {Read everything LaTeX said} ».']],
+      open: ['Plutôt en public ?', 'Sur GitHub, d’autres peuvent le voir et participer. Il faut y avoir un compte gratuit. N’y mettez rien de privé.', 'Problèmes et idées sur GitHub'],
+      answers: ['C’est peut-être déjà ici', [
+        ['Windows affiche un avertissement au premier lancement', 'Slashbeam est tout nouveau, et son auteur n’est pas encore enregistré auprès de Microsoft. Choisissez « Informations complémentaires », puis « Exécuter quand même ».'],
+        ['Mes modifications n’arrivent pas chez les autres', 'Elles passent directement d’un ordinateur à l’autre. Les deux doivent donc être en ligne avec Slashbeam en marche, même si sa fenêtre est fermée. Dans certains réseaux, comme ceux des entreprises, les ordinateurs ne peuvent pas se joindre directement. Ouvrez alors « {Share} », et choisissez un dossier partagé sous « {Never online at the same time?} ». Chacun dans le projet le fait une fois.'],
+        ['J’ai demandé à entrer, et rien ne se passe', 'Quelqu’un qui peut modifier le projet doit vous laisser entrer, pendant que vous êtes tous les deux en ligne avec Slashbeam en marche. En attendant, la demande continue toute seule. En cliquant sur le projet en attente, vous pouvez aussi lui envoyer un e-mail.'],
+        ['Où sont mes fichiers ?', 'Dans un dossier normal. Ce que vous commencez dans Slashbeam est dans le dossier « Slashbeam » de vos documents, et ce que vous avez ouvert reste où il était. « {Show in folder} », dans le menu d’un projet, vous y mène.'],
+        ['J’ai perdu du texte', 'Ctrl+Z annule ce que vous venez de faire. Pour tout ce qui est plus ancien, le menu du projet a « {Earlier versions…} ». Les fichiers supprimés sont dans la Corbeille.'],
+        ['LaTeX ne trouve pas une police ou une extension', 'Les extensions arrivent toutes seules, dès que vous êtes en ligne. Pour une police, cliquez sur le + à côté de vos fichiers, et choisissez « {Add a font…} ».'],
+        ['Slashbeam demande s’il peut lancer des programmes', 'Certaines extensions, comme minted, ont besoin d’autres programmes. Mais le texte pourrait alors lancer n’importe quel programme sur votre ordinateur. N’acceptez que si vous faites confiance à tous ceux qui écrivent dans le projet.'],
+        ['Comment obtenir la prochaine version ?', 'Slashbeam regarde une fois par jour, et le dit sur son premier écran quand il y en a une. Téléchargez-la ici, et installez-la par-dessus la vôtre. Vos projets ne sont pas touchés.']
+      ]]
+    },
+    join: {
+      title: 'Une invitation à un projet LaTeX',
+      named: 'Vous êtes invité à rejoindre « {} »',
+      unnamed: 'Vous êtes invité à rejoindre un projet',
+      lead: 'Quelqu’un aimerait écrire un document LaTeX avec vous, dans Slashbeam.',
+      get: ['Installez Slashbeam', 'Si vous ne l’avez pas encore. C’est gratuit, et sans compte.'],
+      open: ['Ouvrez l’invitation', 'Votre navigateur demande s’il peut ouvrir Slashbeam. Là, quelqu’un du projet vous laisse entrer.'],
+      button: 'Ouvrir dans Slashbeam',
+      stuck: 'Rien ne se passe ? Copiez l’invitation, et choisissez « Rejoindre » dans Slashbeam.',
+      copy: 'Copier l’invitation',
+      copied: 'Copiée',
+      phone: 'Slashbeam fonctionne sur les ordinateurs Windows. Envoyez-vous cette invitation, et ouvrez-la là-bas.',
+      secret: 'Avec ce lien, on peut seulement demander à entrer. Ce qui suit le # reste dans votre navigateur, et ce site ne le voit jamais.',
+      broken: 'Cette invitation n’est pas complète',
+      again: 'Demandez de nouveau le lien, et copiez-le en entier.'
+    },
+    missing: ['Il n’y a rien ici', 'Aller au début']
+  },
+
+  ar: {
+    name: 'العربية',
+    title: 'Slashbeam: اكتبوا معًا في LaTeX، كلٌّ على حاسوبه',
+    description: 'محرر LaTeX مجاني لنظام Windows. يعمل دون إنترنت، وLaTeX مدمج فيه، ويتشارك الناس المشاريع مباشرة دون خادم بينهم.',
+    headline: [['اكتبوا', 'معًا', 'في', LATEX('،')], ['كلٌّ', 'على', 'حاسوبه.']],
+    lead: 'Slashbeam تطبيق وليس موقعًا. تبقى ملفاتك في مجلد عادي، ويُصنع ملف PDF دون إنترنت، وتنتقل التغييرات مباشرة من شخص إلى آخر. وهو مجاني، مهما كان عدد الأشخاص.',
+    slider: 'بين نص LaTeX والصفحة النهائية',
+    download: 'تنزيل لنظام Windows',
+    needs: 'Windows 10 أو 11. نسخة Mac ليست جاهزة بعد.',
+    phone: 'يعمل Slashbeam على Windows 10 و11. افتح slashbeam.com على حاسوبك للحصول عليه.',
+    picture: 'ثلاثة أشخاص يكتبون بحثًا في Slashbeam: الملفات، ونص LaTeX وفيه مؤشران آخران، والصفحة النهائية.',
+    caption: 'تكتب في جانب، وتتبعك الصفحات النهائية في الجانب الآخر.',
+    parts: [
+      ['معًا، دون حسابات', 'أرسل رابطًا إلى شخص ما، فيطلب الانضمام، وتختار أنت إن كان يمكنه القراءة أو التعديل. يرى كل منكم كلمات الآخرين وهي تُكتب. التغييرات مشفّرة وتنتقل مباشرة بين حواسيبكم. لا يقرؤها أي خادم، ولا خادم يُدفع ثمنه.'],
+      ['ملفاتك تبقى ملفات', 'المشروع مجلد عادي. افتح ملفات LaTeX الموجودة لديك، ولو كانت ملفًا واحدًا. يمكن لبرامج أخرى العمل عليها في الوقت نفسه. ودون إنترنت لا يتغير عليك شيء.'],
+      ['LaTeX موجود فيه', 'لا حاجة إلى تثبيت شيء قبله. يأتي معه أكثر من 4000 حزمة، وما يطلبه المستند غير ذلك يُجلب مرة واحدة. وإن كان على حاسوبك LaTeX، فسيستخدمه Slashbeam.'],
+      ['الإنجليزية والفرنسية والعربية', 'يتحدث التطبيق اللغات الثلاث. تُكتب العربية من اليمين إلى اليسار، في النص وفي ملف PDF، أو تبقى كما تعرفها في LaTeX إن كنت تفضّل ذلك.']
+    ],
+    people: ['سلمى', 'ياسين', 'هدى'],
+    writing: ['\\section{|النتائج|}', 'طريقة |ارتفاع التردد|', 'تخبرنا |بكتلة| الثقبين.'],
+    folder: ['الأطروحة', ['main.tex', 'الآن'], ['references.bib', 'أمس'], ['chapters/', 'يوم الاثنين'], ['figures/', 'الأسبوع الماضي'], ['main.pdf', 'الآن']],
+    leaving: ['ما الذي يغادر حاسوبك', [
+      ['تغييراتك', 'مشفّرة، وإلى من في المشروع فقط.'],
+      ['عنوانك على الإنترنت', 'تجد الحواسيب بعضها عبر Hyperswarm، وهي شبكة عامة. ترى عناوينها، لكنها لا تعرف من أنت ولا ماذا تكتب.'],
+      ['طلبات الحزم', 'عندما يحتاج مستند إلى حزمة ليست في التطبيق، تأتي من CTAN، أرشيف LaTeX نفسه.'],
+      ['السؤال عن الجديد', 'مرة في اليوم، يسأل التطبيق هذا الموقع عن رقم أحدث إصدار.'],
+      ['لا شيء غير ذلك', 'لا حساب، ولا إحصاءات، ولا إعلانات.']
+    ]],
+    end: ['ابدأ الكتابة', 'Slashbeam جديد، وصانعه غير مسجّل لدى Microsoft بعد. لذلك قد يعرض Windows تحذيرًا عند أول تشغيل. اختر «مزيد من المعلومات»، ثم «التشغيل على أي حال».'],
+    licences: 'التراخيص',
+    support: {
+      name: 'المساعدة',
+      description: 'كيف تتواصل مع صانعي Slashbeam، وإجابات عن أكثر الأسئلة شيوعًا.',
+      heading: 'اكتب إلينا',
+      lead: 'هل هناك شيء لا يعمل، أو شيء ينقصك؟ تكفي بضع كلمات.',
+      write: 'كتابة رسالة',
+      copy: 'نسخ العنوان',
+      copied: 'تم النسخ',
+      mail: 'ما فعلته:\n\n\nما حدث:\n\n\nالإصدار الذي لدي (تجده في الإعدادات):\n',
+      tips: ['يفيدنا أن نعرف', ['ما فعلته قبل ذلك مباشرة،', 'وما حدث، وما كنت تتوقعه،', 'وإصدارك، وتجده في أسفل «{Settings}»،', 'وإن كانت المشكلة في ملف PDF، فما قاله LaTeX. تجده في قائمة المشروع، تحت «{Read everything LaTeX said}».']],
+      open: ['تفضّل الكتابة علنًا؟', 'على GitHub يمكن للآخرين أن يروا ما كتبت ويشاركوا. يلزمك حساب مجاني هناك. لا تكتب فيه شيئًا خاصًا.', 'مشكلات وأفكار على GitHub'],
+      answers: ['ربما تجد الجواب هنا', [
+        ['يعرض Windows تحذيرًا عند أول تشغيل', 'Slashbeam جديد، وصانعه غير مسجّل لدى Microsoft بعد. اختر «مزيد من المعلومات»، ثم «التشغيل على أي حال».'],
+        ['لا تصل تغييراتي إلى الآخرين', 'تنتقل التغييرات مباشرة من حاسوب إلى آخر. لذلك يجب أن يكون كلاكما متصلًا بالإنترنت وSlashbeam يعمل، ولو كانت نافذته مغلقة. في بعض الشبكات، كشبكات الشركات، لا تستطيع الحواسيب الوصول إلى بعضها مباشرة. افتح عندها «{Share}»، واختر مجلدًا مشتركًا تحت «{Never online at the same time?}». يفعل ذلك كل من في المشروع مرة واحدة.'],
+        ['طلبت الانضمام، ولا يحدث شيء', 'يجب أن يسمح لك بالدخول شخص يمكنه تعديل المشروع، بينما تكونان متصلين بالإنترنت وSlashbeam يعمل لديكما. وحتى ذلك الحين يستمر الطلب من تلقاء نفسه. وإذا نقرت على المشروع المنتظر، يمكنك أيضًا أن ترسل إليه بريدًا إلكترونيًا.'],
+        ['أين ملفاتي؟', 'في مجلد عادي. ما تبدؤه في Slashbeam تجده في مجلد «Slashbeam» ضمن مستنداتك، وما فتحته يبقى في مكانه. ويأخذك إليه «{Show in folder}» في قائمة المشروع.'],
+        ['فقدت نصًا', 'يتراجع Ctrl+Z عما فعلته للتو. ولما قبل ذلك، تجد في قائمة المشروع «{Earlier versions…}». والملفات المحذوفة في سلة المحذوفات.'],
+        ['لا يجد LaTeX خطًا أو حزمة', 'تأتي الحزم من تلقاء نفسها ما دمت متصلًا بالإنترنت. أما الخط، فانقر على علامة + بجانب ملفاتك، واختر «{Add a font…}».'],
+        ['يسأل Slashbeam إن كان يُسمح ببدء برامج', 'تحتاج بعض الحزم، مثل minted، إلى برامج أخرى. لكن النص قد يشغّل عندها أي برنامج على حاسوبك. لا تسمح بذلك إلا إذا كنت تثق بكل من يكتب في المشروع.'],
+        ['كيف أحصل على الإصدار التالي؟', 'يبحث Slashbeam عنه مرة في اليوم، ويخبرك في شاشته الأولى عندما يتوفر. نزّله من هنا، وثبّته فوق الإصدار الذي لديك. ولن يمس ذلك مشاريعك.']
+      ]]
+    },
+    join: {
+      title: 'دعوة إلى مشروع LaTeX',
+      named: 'أنت مدعو إلى «{}»',
+      unnamed: 'أنت مدعو إلى مشروع',
+      lead: 'يود شخص ما كتابة مستند LaTeX معك في Slashbeam.',
+      get: ['احصل على Slashbeam', 'إن لم يكن لديك بعد. هو مجاني، ودون حساب.'],
+      open: ['افتح الدعوة', 'سيسألك المتصفح إن كان يستطيع فتح Slashbeam. هناك يسمح لك أحد أعضاء المشروع بالدخول.'],
+      button: 'فتح في Slashbeam',
+      stuck: 'لا يحدث شيء؟ انسخ الدعوة، واختر «انضمام» في Slashbeam.',
+      copy: 'نسخ الدعوة',
+      copied: 'تم النسخ',
+      phone: 'يعمل Slashbeam على حواسيب Windows. أرسل هذه الدعوة إلى نفسك، وافتحها هناك.',
+      secret: 'لا يتيح هذا الرابط سوى طلب الانضمام. وما يلي علامة # يبقى في متصفحك، فلا يراه هذا الموقع أبدًا.',
+      broken: 'هذه الدعوة غير كاملة',
+      again: 'اطلب الرابط مرة أخرى، وانسخه كاملًا.'
+    },
+    missing: ['لا يوجد شيء هنا', 'الذهاب إلى البداية']
+  }
+}
+
+/** Some of the packages that come with the app, by the names that people know them by. Those with a * are what nearly everybody uses. */
+export const PACKAGES = `amsmath* mathtools graphicx* hyperref* tikz* pgfplots biblatex* siunitx* babel* polyglossia geometry* microtype booktabs* cleveref xcolor listings
+  minted beamer* memoir scrartcl fontspec unicode-math natbib* csquotes enumitem caption float algorithm2e fancyhdr titlesec setspace todonotes glossaries pdfpages longtable
+  multirow tcolorbox mhchem* chemfig circuitikz forest xskak physics braket cancel soul ulem wrapfig lettrine IEEEtran* acmart elsarticle revtex llncs apa7 moderncv* standalone
+  subfiles import svg lipsum blindtext datetime2 fontawesome5 amsthm amssymb* lmodern newtx xypic tikz-cd tikz-feynman chemformula chemmacros units stmaryrd mathdots
+  mleftright nicematrix arydshln colortbl makecell threeparttable pdflscape changepage marginnote sidenotes footmisc endnotes zref nameref bookmark url breakurl doi orcidlink
+  qrcode tikzmark adjustbox background draftwatermark fancyvrb verbatimbox xstring etoolbox bidi arabtex amiri hyphenat ragged2e parskip titling tocloft tocbibind appendix
+  preprint abstract paracol musixtex* songs crossword skak chessboard bohr bodegraph pgfgantt pgf-umlsd smartdiagram sankey venndiagram prooftrees bussproofs semantic syntax
+  tablefootnote exam exercise probsoln answers cuisine leaflet labels textpos currvita europecv curve plantuml gnuplottex pythontex`.trim().split(/\s+/)
