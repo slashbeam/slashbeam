@@ -130,6 +130,7 @@ header nav { margin-inline-start: auto; }
 /* What it looks like. */
 .app { width: min(1280px, 92vw); margin: clamp(30px, 6vh, 70px) auto 0; }
 .app img { display: block; width: 100%; height: auto; border-radius: clamp(8px, 1vw, 14px); box-shadow: 0 0 0 1px light-dark(rgb(20 20 20 / .1), rgb(255 255 255 / .12)), 0 40px 90px -20px light-dark(rgb(20 20 20 / .28), rgb(0 0 0 / .7)); }
+.app .paper { display: none; }
 .app figcaption { margin-top: 30px; color: var(--soft); font-size: 17px; }
 
 /* What it does. The second column starts further down, so one thing leads to the next. The beam goes on between them, as far as somebody has read, and throws its light on both sides. */
@@ -256,15 +257,21 @@ details p { max-width: 36em; padding: 0 44px 26px 0; color: var(--soft); font-si
   .figure { height: auto; min-height: 210px; margin-bottom: 26px; }
   .packages { height: 230px; }
   .writing { font-size: min(15px, 3.7vw); }
-  /* The left part of it, large enough to see something. */
-  .app { width: auto; margin-inline: 0; overflow: hidden; padding: 0 0 50px var(--edge); }
-  [dir=rtl] .app { padding: 0 var(--edge) 50px 0; }
-  .app img { width: 210vw; max-width: none; }
   .headline .word { margin-inline-end: .04em; }
   .formula .tex { font-size: min(11px, 2.3vw); }
   footer nav { margin-inline-start: 0; }
   .join li { grid-template-columns: 40px 1fr; }
   .join li .button { grid-area: 3 / 2; justify-self: start; margin: 14px 0 0; }
+}
+/* The app has the text on one side and the page on the other. Next to each other, both would be too small to read here. So the page
+   comes after the text, a bit on top of it. `at` is where each of them is in the picture, which is 1360 points wide. */
+@media (max-width: 600px) {
+  .app { width: var(--wide); }
+  .app picture { --at: 216; --size: 480; --high: 500; display: block; position: relative; overflow: hidden; width: 86%; aspect-ratio: var(--size) / var(--high); border-radius: 12px; box-shadow: 0 0 0 1px light-dark(rgb(20 20 20 / .1), rgb(255 255 255 / .12)), 0 24px 50px -12px light-dark(rgb(20 20 20 / .3), rgb(0 0 0 / .8)); }
+  .app .paper { --at: 721; --size: 601; --high: 522; display: block; width: 82%; margin-block: -24% 0; margin-inline: auto 0; }
+  [dir=rtl] .app picture { --at: 664; }
+  [dir=rtl] .app .paper { --at: 16; --size: 598; }
+  .app img { position: absolute; top: calc(-52 / var(--high) * 100%); left: calc(var(--at) / var(--size) * -100%); width: calc(1360 / var(--size) * 100%); max-width: none; border-radius: 0; box-shadow: none; }
 }
 @media (max-width: 480px) {
   .sheet .help { display: none; } /* it's at the end of the page, too */

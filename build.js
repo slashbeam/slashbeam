@@ -109,6 +109,15 @@ const figures = {
   greeting: () => '<p dir="ltr" lang="en">Hello<span class="caret"></span></p><p dir="ltr" lang="fr">Bonjour<span class="caret"></span></p><p dir="rtl" lang="ar">مرحبًا<span class="caret"></span></p>'
 }
 
+/** The picture of the app. On a phone, it's there as two parts of it, the text and the finished page. Otherwise the first one is the whole. */
+function shot (part, language, alt) {
+  const files = mode => `srcset="images/app-${language}${mode}.webp 1360w, images/app-${language}${mode}@2x.webp 2720w" sizes="(max-width: 600px) 207vw, (max-width: 1400px) 92vw, 1280px"`
+  return `<picture class="${part}">
+<source media="(prefers-color-scheme: dark)" ${files('-dark')}>
+<img src="images/app-${language}.webp" ${files('')} width="1360" height="850" loading="lazy" alt="${escape(alt)}">
+</picture>`
+}
+
 function page (language) {
   const text = texts[language]
   const say = part => plain(part, language)
@@ -124,10 +133,8 @@ ${sheet('page', language)}
 </section>
 
 <figure class="app">
-<picture>
-<source media="(prefers-color-scheme: dark)" srcset="images/app-${language}-dark.webp 1360w, images/app-${language}-dark@2x.webp 2720w" sizes="(max-width: 1400px) 92vw, 1280px">
-<img src="images/app-${language}.webp" srcset="images/app-${language}.webp 1360w, images/app-${language}@2x.webp 2720w" sizes="(max-width: 1400px) 92vw, 1280px" width="1360" height="850" loading="lazy" alt="${escape(picture)}">
-</picture>
+${shot('text', language, picture)}
+${shot('paper', language, '')}
 <figcaption>${say(caption)}</figcaption>
 </figure>
 
