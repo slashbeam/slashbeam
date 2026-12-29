@@ -28,11 +28,12 @@ const EMAIL = 'support@slashbeam.com' // the company that the domain is from for
 const HOME = { en: '', fr: 'fr', ar: 'ar' }
 const SUPPORT = { en: 'support', fr: 'support-fr', ar: 'support-ar' }
 const MAC = { en: 'mac', fr: 'mac-fr', ar: 'mac-ar' }
+const PRIVACY = { en: 'privacy', fr: 'privacy-fr', ar: 'privacy-ar' }
 
 const escape = text => text.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('"', '&quot;')
 /** LaTeX as LaTeX writes it, and other names so that they stay in one piece between Arabic letters. */
 const LATEX = '<span class="latex" aria-label="LaTeX" role="img">L<i>a</i>T<b>e</b>X</span>'
-const plain = (text, language) => language === 'ar' ? escape(text).replace(/#|[A-Za-z]+(\.[A-Za-z]+)?( \d+)?/g, name => `<bdi>${name}</bdi>`) : escape(text)
+const plain = (text, language) => language === 'ar' ? escape(text).replace(/#|[A-Za-z]+(\.[A-Za-z]+)?( [A-Za-z]+| \d+)*/g, name => `<bdi>${name}</bdi>`) : escape(text)
 
 /** Fills in what a button in the app is called, as in {Share}, so that the help says the same as the app. */
 const labels = (text, language) => text.replace(/\{([^{}]+)\}/g, (_, label) => {
@@ -199,7 +200,7 @@ ${foot(language, HOME)}
 `
 }
 
-const foot = (language, files) => `<footer>${logo}<a href="${SUPPORT[language]}">${plain(texts[language].support.name, language)}</a><a href="licences.txt">${plain(texts[language].licences, language)}</a>${languages(language, files)}</footer>`
+const foot = (language, files) => `<footer>${logo}${[[SUPPORT, 'support'], [PRIVACY, 'privacy']].map(([page, what]) => `<a href="${page[language]}">${plain(texts[language][what].name, language)}</a>`).join('')}<a href="licences.txt">${plain(texts[language].licences, language)}</a>${languages(language, files)}</footer>`
 
 /** How to reach somebody, and what to try before. */
 function support (language) {
@@ -226,6 +227,32 @@ ${answers[1].map(([question, answer]) => `<details name="answers"><summary><span
 </section>
 </main>
 ${foot(language, SUPPORT)}
+</body>
+</html>
+`
+}
+
+/** What leaves the computer, with more about it than on the first page. The Microsoft Store wants to have such a page. */
+function privacy (language) {
+  const { leaving: [heading, leaving], privacy: { name, description, lead, more, since } } = texts[language]
+  const say = part => plain(part, language)
+  return `${head({ language, title: `${name} – Slashbeam`, description, files: PRIVACY, script: 'support.js' })}<body class="support">
+<header><a href="${HOME[language] || '.'}" aria-label="Slashbeam">${logo}</a>${languages(language, PRIVACY)}</header>
+<main>
+<section>
+<h1>${say(name)}<span class="caret"></span></h1>
+<p class="lead">${say(lead)}</p>
+<p class="address"><a href="mailto:${EMAIL}?subject=Slashbeam" dir="ltr">${EMAIL}</a></p>
+<p class="since">${say(since)}</p>
+</section>
+<section class="answers">
+<h2>${say(heading)}</h2>
+<dl>
+${[...leaving.slice(0, -1), ...more, leaving.at(-1)].map(([what, why]) => `<div><dt>${say(what)}</dt><dd>${say(why)}</dd></div>`).join('\n')}
+</dl>
+</section>
+</main>
+${foot(language, PRIVACY)}
 </body>
 </html>
 `
@@ -283,6 +310,7 @@ for (const language of Object.keys(texts)) {
   fs.writeFileSync(`docs/${HOME[language] || 'index'}.html`, page(language))
   fs.writeFileSync(`docs/${SUPPORT[language]}.html`, support(language))
   fs.writeFileSync(`docs/${MAC[language]}.html`, mac(language))
+  fs.writeFileSync(`docs/${PRIVACY[language]}.html`, privacy(language))
 }
 fs.writeFileSync('docs/join.html', join())
 fs.writeFileSync('docs/404.html', missing())
@@ -306,5 +334,5 @@ fs.writeFileSync('docs/version.json', `${JSON.stringify(NEWEST)}\n`) // Slashbea
 fs.writeFileSync('docs/CNAME', 'slashbeam.com') // the address it has
 fs.writeFileSync('docs/.nojekyll', '') // the files are finished as they are
 fs.writeFileSync('docs/robots.txt', `User-agent: *\nAllow: /\nSitemap: ${SITE}/sitemap.txt\n`)
-fs.writeFileSync('docs/sitemap.txt', `${[HOME, SUPPORT, MAC].flatMap(Object.values).map(path => `${SITE}/${path}`).join('\n')}\n`)
+fs.writeFileSync('docs/sitemap.txt', `${[HOME, SUPPORT, MAC, PRIVACY].flatMap(Object.values).map(path => `${SITE}/${path}`).join('\n')}\n`)
 console.log(`docs/ is ready, and says that version ${VERSION} is the newest${NEWEST.windows ? '' : '. Its installer isn’t signed, so people get it from the website'}`)

@@ -52,6 +52,19 @@ export default {
       ['Nothing else', 'No account, no statistics, no advertising.']
     ]],
     end: ['Start writing', 'Slashbeam is new, and its maker isn’t registered with Microsoft yet. So Windows may stop the first start with a warning. Choose “More info”, and then “Run anyway”.'],
+    privacy: {
+      name: 'Privacy',
+      description: 'What Slashbeam and this website know about you, which is next to nothing.',
+      lead: 'Your projects are on your computer, and with the people you share them with. We never get to see them.',
+      more: [
+        ['What the others see', 'Whoever is in a project with you sees its files, the name that you gave yourself, and your internet address.'],
+        ['What you connect yourself', 'If you pick a shared folder in Google Drive, OneDrive or Dropbox, your changes go through that, too, encrypted. If you set up an AI assistant, it can read your projects, and then the rules of its maker apply.'],
+        ['The app from the Microsoft Store', 'Microsoft takes care of its updates, so it doesn’t ask this website for news. As with every app there, Microsoft knows who gets it.'],
+        ['This website', 'It has no cookies and no statistics. GitHub keeps it online, and sees your internet address when you open it.'],
+        ['Your emails to us', 'We only use them to answer you, and delete them when you ask us to.']
+      ],
+      since: 'Last changed on 30 December 2026.'
+    },
     licences: 'Licences',
     support: {
       name: 'Support',
@@ -140,6 +153,19 @@ export default {
       ['Rien d’autre', 'Pas de compte, pas de statistiques, pas de publicité.']
     ]],
     end: ['Commencez à écrire', 'Slashbeam est tout nouveau, et son auteur n’est pas encore enregistré auprès de Microsoft. Windows peut donc afficher un avertissement au premier lancement. Choisissez « Informations complémentaires », puis « Exécuter quand même ».'],
+    privacy: {
+      name: 'Confidentialité',
+      description: 'Ce que Slashbeam et ce site savent de vous : presque rien.',
+      lead: 'Vos projets sont sur votre ordinateur, et chez les personnes avec qui vous les partagez. Nous ne les voyons jamais.',
+      more: [
+        ['Ce que voient les autres', 'Les personnes d’un projet voient ses fichiers, le nom que vous vous êtes donné et votre adresse internet.'],
+        ['Ce que vous reliez vous-même', 'Si vous choisissez un dossier partagé dans Google Drive, OneDrive ou Dropbox, vos modifications passent aussi par là, chiffrées. Si vous configurez un assistant IA, il peut lire vos projets, et ce sont alors les règles de son éditeur qui s’appliquent.'],
+        ['L’application du Microsoft Store', 'Microsoft s’occupe de ses mises à jour, elle ne demande donc pas les nouveautés à ce site. Comme pour toute application du Store, Microsoft sait qui l’installe.'],
+        ['Ce site', 'Il n’a ni cookies ni statistiques. GitHub l’héberge, et voit votre adresse internet quand vous l’ouvrez.'],
+        ['Vos e-mails', 'Ils ne nous servent qu’à vous répondre, et nous les supprimons si vous le demandez.']
+      ],
+      since: 'Dernière modification : 30 décembre 2026.'
+    },
     licences: 'Licences',
     support: {
       name: 'Aide',
@@ -228,6 +254,19 @@ export default {
       ['لا شيء غير ذلك', 'لا حساب، ولا إحصاءات، ولا إعلانات.']
     ]],
     end: ['ابدأ الكتابة', 'Slashbeam جديد، وصانعه غير مسجّل لدى Microsoft بعد. لذلك قد يعرض Windows تحذيرًا عند أول تشغيل. اختر «مزيد من المعلومات»، ثم «التشغيل على أي حال».'],
+    privacy: {
+      name: 'الخصوصية',
+      description: 'ما يعرفه Slashbeam وهذا الموقع عنك: لا شيء تقريبًا.',
+      lead: 'مشاريعك على حاسوبك، ولدى من تشاركها معهم. نحن لا نراها أبدًا.',
+      more: [
+        ['ما يراه الآخرون', 'يرى من معك في المشروع ملفاته، والاسم الذي اخترته لنفسك، وعنوانك على الإنترنت.'],
+        ['ما تربطه بنفسك', 'إذا اخترت مجلدًا مشتركًا في Google Drive أو OneDrive أو Dropbox، تمر تغييراتك عبره أيضًا، مشفّرة. وإذا أعددت مساعد ذكاء اصطناعي، يمكنه قراءة مشاريعك، وتسري عندئذ قواعد الجهة التي تصنعه.'],
+        ['التطبيق من Microsoft Store', 'تتولى Microsoft تحديثاته، فلا يسأل هذا الموقع عن الجديد. وكما في كل تطبيق هناك، تعرف Microsoft من يثبّته.'],
+        ['هذا الموقع', 'ليس فيه ملفات تعريف ارتباط ولا إحصاءات. تستضيفه GitHub، وترى عنوانك على الإنترنت عندما تفتحه.'],
+        ['رسائلك إلينا', 'لا نستخدمها إلا للرد عليك، ونحذفها إذا طلبت ذلك.']
+      ],
+      since: 'آخر تعديل: 30 ديسمبر 2026.'
+    },
     licences: 'التراخيص',
     support: {
       name: 'المساعدة',
