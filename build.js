@@ -31,7 +31,7 @@ const lettering = fs.readFileSync('../slashbeam/assets/logo-on-light.svg', 'utf8
 const logo = `<svg class="logo" viewBox="-183 -192 2347 384" role="img" aria-label="Slashbeam">${mark}${lettering}</svg>`
 
 /** `files` are the addresses of the page in each language. */
-const head = ({ language, title, description, files, script, robots }) => `<!doctype html>
+const head = ({ language, title, description, files, script, robots, facts }) => `<!doctype html>
 <html lang="${language}" dir="${language === 'ar' ? 'rtl' : 'ltr'}">
 <head>
 <meta charset="utf-8">
@@ -52,7 +52,7 @@ ${Object.entries(files).map(([other, path]) => `<link rel="alternate" hreflang="
 <link rel="apple-touch-icon" href="images/icon.png">
 <link rel="preload" href="fonts/hanken-grotesk.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
-<script src="${script}" defer></script>
+<script src="${script}" defer></script>${facts ? `\n<script type="application/ld+json">${JSON.stringify(facts)}</script>` : ''}
 </head>
 `
 
@@ -123,7 +123,21 @@ function page (language) {
   const text = texts[language]
   const say = part => plain(part, language)
   const { title, description, slider, picture, caption, parts, leaving, end } = text
-  return `${head({ language, title, description, files: HOME, script: 'beam.js' })}<body>
+  const facts = { // for search engines
+    '@context': 'https://schema.org',
+    '@type': 'SoftwareApplication',
+    name: 'Slashbeam',
+    description,
+    url: `${SITE}/${HOME[language]}`,
+    image: `${SITE}/images/preview.png`,
+    applicationCategory: 'EducationalApplication',
+    operatingSystem: 'Windows 10, Windows 11',
+    softwareVersion: VERSION,
+    downloadUrl: DOWNLOAD,
+    inLanguage: Object.keys(texts),
+    offers: { '@type': 'Offer', price: 0, priceCurrency: 'USD' }
+  }
+  return `${head({ language, title, description, files: HOME, script: 'beam.js', facts })}<body>
 <main>
 <section class="hero">
 <div class="stage">

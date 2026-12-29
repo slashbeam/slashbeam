@@ -9,10 +9,10 @@ const LATEX = end => [`\\LaTeX{}${end}\\\\`, `LaTeX${end}`]
 export default {
   en: {
     name: 'English',
-    title: 'Slashbeam: write together in LaTeX, on your own computers',
-    description: 'A free LaTeX editor for Windows. It works without the internet, LaTeX is included, and people share projects directly, with no server in between.',
+    title: 'Slashbeam: free collaborative LaTeX editor that works offline',
+    description: 'A free LaTeX editor for Windows, for writing together in real time on your own computers. Local files, no account, no server in between, and it works offline.',
     headline: [['Write', 'together', 'in', LATEX(',')], ['on', 'your', 'own', 'computers.']],
-    lead: 'Slashbeam is an app, not a website. Your files stay in a normal folder, the PDF is made without the internet, and changes go straight from one person to the next. It’s free, for as many people as you like.',
+    lead: 'Slashbeam is a free collaborative LaTeX editor that runs on your own computer. Your files stay in a normal folder, the PDF is made offline, and changes go straight from one person to the next. No account, and as many people as you like.',
     slider: 'Between the LaTeX source and the finished page',
     download: 'Download for Windows',
     needs: 'Windows 10 or 11. The Mac version isn’t ready yet.',
@@ -80,10 +80,10 @@ export default {
 
   fr: { // with a space that doesn't break before : ; ? ! and inside of « »
     name: 'Français',
-    title: 'Slashbeam : écrire ensemble en LaTeX, chacun sur son ordinateur',
-    description: 'Un éditeur LaTeX gratuit pour Windows. Il marche sans internet, LaTeX est inclus, et les projets se partagent directement, sans serveur entre les deux.',
+    title: 'Slashbeam : éditeur LaTeX collaboratif et gratuit, même hors ligne',
+    description: 'Un éditeur LaTeX gratuit pour Windows, pour écrire à plusieurs en temps réel, chacun sur son ordinateur. Fichiers locaux, sans compte ni serveur, même hors ligne.',
     headline: [['Écrivez', 'ensemble', 'en', LATEX(',')], ['chacun', 'sur', 'son', 'ordinateur.']],
-    lead: 'Slashbeam est une application, pas un site web. Vos fichiers restent dans un dossier normal, le PDF se fait sans internet, et les modifications passent directement d’une personne à l’autre. C’est gratuit, pour autant de personnes que vous voulez.',
+    lead: 'Slashbeam est un éditeur LaTeX collaboratif et gratuit, installé sur votre ordinateur. Vos fichiers restent dans un dossier normal, le PDF se fait hors ligne, et les modifications passent directement d’une personne à l’autre. Sans compte, et pour autant de personnes que vous voulez.',
     slider: 'Entre le code LaTeX et la page finie',
     download: 'Télécharger pour Windows',
     needs: 'Windows 10 ou 11. La version Mac n’est pas encore prête.',
@@ -151,10 +151,10 @@ export default {
 
   ar: {
     name: 'العربية',
-    title: 'Slashbeam: اكتبوا معًا في LaTeX، كلٌّ على حاسوبه',
-    description: 'محرر LaTeX مجاني لنظام Windows. يعمل دون إنترنت، وLaTeX مدمج فيه، ويتشارك الناس المشاريع مباشرة دون خادم بينهم.',
+    title: 'Slashbeam: محرر LaTeX مجاني للكتابة الجماعية دون إنترنت',
+    description: 'محرر LaTeX مجاني لنظام Windows للكتابة معًا في الوقت نفسه، كلٌّ على حاسوبه. ملفات محلية، بلا حساب ولا خادم بينكم، ويعمل دون إنترنت.',
     headline: [['اكتبوا', 'معًا', 'في', LATEX('،')], ['كلٌّ', 'على', 'حاسوبه.']],
-    lead: 'Slashbeam تطبيق وليس موقعًا. تبقى ملفاتك في مجلد عادي، ويُصنع ملف PDF دون إنترنت، وتنتقل التغييرات مباشرة من شخص إلى آخر. وهو مجاني، مهما كان عدد الأشخاص.',
+    lead: 'Slashbeam محرر LaTeX مجاني للكتابة الجماعية يعمل على حاسوبك. تبقى ملفاتك في مجلد عادي، ويُصنع ملف PDF دون إنترنت، وتنتقل التغييرات مباشرة من شخص إلى آخر. بلا حساب، ولأي عدد.',
     slider: 'بين نص LaTeX والصفحة النهائية',
     download: 'تنزيل لنظام Windows',
     needs: 'Windows 10 أو 11. نسخة Mac ليست جاهزة بعد.',
