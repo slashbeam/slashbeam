@@ -264,7 +264,7 @@ const FONTS = {
 }
 fs.writeFileSync('docs/licences.txt', [licences, ...Object.entries(FONTS).map(([name, owner]) => `${name}\n\n${owner}\n\n${openFont}`)].join(`\n\n${'-'.repeat(72)}\n\n`))
 fs.writeFileSync('docs/version.json', `${JSON.stringify({ version: VERSION })}\n`)
-fs.writeFileSync('docs/CNAME', 'slashbeam.com\n') // the address it has
+fs.writeFileSync('docs/CNAME', 'slashbeam.com') // the address it has
 fs.writeFileSync('docs/.nojekyll', '') // the files are finished as they are
 fs.writeFileSync('docs/robots.txt', `User-agent: *\nAllow: /\nSitemap: ${SITE}/sitemap.txt\n`)
 fs.writeFileSync('docs/sitemap.txt', `${[HOME, SUPPORT].flatMap(Object.values).map(path => `${SITE}/${path}`).join('\n')}\n`)
