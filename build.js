@@ -1,4 +1,5 @@
 // Puts the website together in docs/, which is the folder that GitHub Pages shows: node build.js <version of the app>
+import { createHash } from 'node:crypto'
 import fs from 'node:fs'
 import ar from '../slashbeam/src/shared/languages/ar.js'
 import fr from '../slashbeam/src/shared/languages/fr.js'
@@ -234,6 +235,12 @@ fs.writeFileSync('docs/join.html', join())
 fs.writeFileSync('docs/404.html', missing())
 for (const file of ['style.css', 'beam.js', 'support.js']) fs.copyFileSync(file, `docs/${file}`)
 fs.writeFileSync('docs/join.js', fs.readFileSync('join.js', 'utf8').replace('const TEXTS = {}', () => `const TEXTS = ${JSON.stringify(Object.fromEntries(Object.entries(texts).map(([language, { join, download }]) => [language, { ...join, download }])))}`))
+// Browsers keep files for a while. So a page says which version of its style and script it needs, or it could get the ones from before it.
+const versionOf = file => createHash('sha256').update(fs.readFileSync(`docs/${file}`)).digest('hex').slice(0, 8)
+for (const page of fs.readdirSync('docs').filter(name => name.endsWith('.html'))) {
+  const html = fs.readFileSync(`docs/${page}`, 'utf8')
+  fs.writeFileSync(`docs/${page}`, html.replace(/((?:href|src)="\/?)([\w-]+\.(?:css|js))"/g, (_, start, file) => `${start}${file}?${versionOf(file)}"`))
+}
 // Those of the app, and of the fonts that only the website has. The text of their licence is in there already.
 const licences = fs.readFileSync('../slashbeam/out/licences.txt', 'utf8').trimEnd()
 const [openFont] = licences.match(/This Font Software is licensed under the SIL Open Font License[\s\S]*?(?=\n+-{72})/)
