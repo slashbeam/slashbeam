@@ -1,11 +1,24 @@
 // Puts the website together in docs/, which is the folder that GitHub Pages shows: node build.js <version of the app>
 import { createHash } from 'node:crypto'
 import fs from 'node:fs'
+import { isSigned } from '../slashbeam/src/core/news.js'
 import ar from '../slashbeam/src/shared/languages/ar.js'
 import fr from '../slashbeam/src/shared/languages/fr.js'
 import texts, { PACKAGES } from './texts.js'
 
-const VERSION = process.argv[2] ?? JSON.parse(fs.readFileSync('docs/version.json')).version
+/** What the apps get to know about their newest version. Once sign.js in the app's folder has signed the installer, that is enough for them to install it. */
+async function about (version) {
+  const file = '../slashbeam/dist/version.json'
+  const signed = fs.existsSync(file) ? JSON.parse(fs.readFileSync(file)) : null
+  if (signed?.version !== version) return { version }
+  if (!isSigned(version, signed.windows)) throw new Error(`${file} doesn’t fit to the key in the app.`)
+  const release = await fetch(`https://api.github.com/repos/slashbeam/slashbeam/releases/tags/v${version}`).then(answer => answer.json())
+  const there = release.assets?.find(({ name }) => name === 'Slashbeam-Setup.exe')
+  if (there?.digest !== `sha256:${signed.windows.sha256}`) throw new Error(`The release v${version} doesn’t have the installer that was signed.`)
+  return signed
+}
+const NEWEST = process.argv[2] ? await about(process.argv[2]) : JSON.parse(fs.readFileSync('docs/version.json'))
+const VERSION = NEWEST.version
 const SITE = 'https://slashbeam.com'
 const GITHUB = 'https://github.com/slashbeam/slashbeam'
 const DOWNLOAD = `${GITHUB}/releases/latest/download/Slashbeam-Setup.exe`
@@ -263,9 +276,9 @@ const FONTS = {
   Amiri: 'Copyright 2010-2022 The Amiri Project Authors (https://github.com/aliftype/amiri)'
 }
 fs.writeFileSync('docs/licences.txt', [licences, ...Object.entries(FONTS).map(([name, owner]) => `${name}\n\n${owner}\n\n${openFont}`)].join(`\n\n${'-'.repeat(72)}\n\n`))
-fs.writeFileSync('docs/version.json', `${JSON.stringify({ version: VERSION })}\n`)
+fs.writeFileSync('docs/version.json', `${JSON.stringify(NEWEST)}\n`) // Slashbeam 1.0.0 reads no more than 1000 characters of it
 fs.writeFileSync('docs/CNAME', 'slashbeam.com') // the address it has
 fs.writeFileSync('docs/.nojekyll', '') // the files are finished as they are
 fs.writeFileSync('docs/robots.txt', `User-agent: *\nAllow: /\nSitemap: ${SITE}/sitemap.txt\n`)
 fs.writeFileSync('docs/sitemap.txt', `${[HOME, SUPPORT].flatMap(Object.values).map(path => `${SITE}/${path}`).join('\n')}\n`)
-console.log(`docs/ is ready, and says that version ${VERSION} is the newest`)
+console.log(`docs/ is ready, and says that version ${VERSION} is the newest${NEWEST.windows ? '' : '. Its installer isn’t signed, so people get it from the website'}`)
