@@ -122,6 +122,9 @@ header nav { margin-inline-start: auto; }
 .source :is(.needs, .phone) { color: #a8a49d; }
 .page :is(.needs, .phone) { color: #65625d; }
 .phone { display: none; }
+.for-mac, .on-mac .for-windows { display: none; }
+.on-mac .button.for-mac { display: inline-flex; }
+.on-mac .needs.for-mac { display: block; }
 @media (hover: none) and (pointer: coarse) {
   .get > .button, .needs { display: none; }
   .phone { display: block; }
@@ -244,6 +247,11 @@ details p { max-width: 36em; padding: 0 44px 26px 0; color: var(--soft); font-si
 .join .row button:hover { border-color: var(--gold); }
 .secret { margin-top: 56px; padding-top: 24px; border-top: 1px solid rgb(255 255 255 / .12); font-size: 15px; }
 .join main > div:not(.row) + div { margin-top: 44px; }
+/* The one with the downloads for the Mac. */
+.mac .logo { margin-bottom: clamp(48px, 10vh, 100px); }
+.mac .chips { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 18px; }
+.mac .chips .button { margin: 0; }
+.mac .secret { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 14px 24px; }
 
 @media (max-width: 760px) {
   .hero { height: 150svh; }

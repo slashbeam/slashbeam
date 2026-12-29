@@ -20,6 +20,7 @@ async function read (said) {
 async function show () {
   const { invitation, name } = await read(location.hash.slice(1))
   const isPhone = matchMedia('(hover: none) and (pointer: coarse)').matches
+  const isMac = navigator.platform.startsWith('Mac') && !isPhone
 
   const [main] = document.getElementsByTagName('main')
   const [title, lead, steps, row, secret] = ['h1', '.lead', 'ol', '.row', '.secret'].map(what => main.querySelector(what))
@@ -31,12 +32,13 @@ async function show () {
   if (!invitation) return
 
   steps.hidden = isPhone
-  for (const [i, [heading, about, button]] of [[...text.get, text.download], [...text.open, text.button]].entries()) {
+  for (const [i, [heading, about, button]] of [[...text.get, isMac ? text.mac[0] : text.download], [...text.open, text.button]].entries()) {
     const step = steps.children[i]
     step.querySelector('h2').textContent = heading
     step.querySelector('p').textContent = about
     step.querySelector('a').textContent = button
   }
+  if (isMac) steps.children[0].querySelector('a').href = text.mac[1]
   steps.children[1].querySelector('a').href = `slashbeam://join#${encodeURIComponent(invitation)}`
   row.querySelector('p').textContent = isPhone ? text.phone : text.stuck
   const copy = row.querySelector('button')

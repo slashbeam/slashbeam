@@ -22,10 +22,12 @@ const VERSION = NEWEST.version
 const SITE = 'https://slashbeam.com'
 const GITHUB = 'https://github.com/slashbeam/slashbeam'
 const DOWNLOAD = `${GITHUB}/releases/latest/download/Slashbeam-Setup.exe`
+const DOWNLOADS = ['arm64', 'x64'].map(chip => `${GITHUB}/releases/latest/download/Slashbeam-${chip}.dmg`) // for the Mac: Apple’s chips, and Intel’s
 const EMAIL = 'support@slashbeam.com' // the company that the domain is from forwards what arrives there
 // The addresses of the pages on the site
 const HOME = { en: '', fr: 'fr', ar: 'ar' }
 const SUPPORT = { en: 'support', fr: 'support-fr', ar: 'support-ar' }
+const MAC = { en: 'mac', fr: 'mac-fr', ar: 'mac-ar' }
 
 const escape = text => text.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('"', '&quot;')
 /** LaTeX as LaTeX writes it, and other names so that they stay in one piece between Arabic letters. */
@@ -99,9 +101,12 @@ ${get(texts[language], language, hidden)}
 </div>`
 }
 
-const get = ({ download, needs, phone }, language, hidden = '') => `<div class="get">
-<a class="button" href="${DOWNLOAD}"${hidden}><span>${plain(download, language)}</span></a>
-<p class="needs">${plain(needs, language)}</p>
+/** The one for Windows, unless the visitor has a Mac: see beam.js. */
+const get = ({ download, needs, phone, mac }, language, hidden = '') => `<div class="get">
+<a class="button for-windows" href="${DOWNLOAD}"${hidden}><span>${plain(download, language)}</span></a>
+<a class="button for-mac" href="${MAC[language]}"${hidden}><span>${plain(mac.download, language)}</span></a>
+<p class="needs for-windows">${plain(needs, language)} <a href="${MAC[language]}"${hidden}>${plain(mac.link, language)}</a></p>
+<p class="needs for-mac">${plain(mac.needs, language)} <a href="${DOWNLOAD}"${hidden}>${plain(mac.other, language)}</a></p>
 <p class="phone">${plain(phone, language)}</p>
 </div>`
 
@@ -144,7 +149,7 @@ function page (language) {
     url: `${SITE}/${HOME[language]}`,
     image: `${SITE}/images/preview.png`,
     applicationCategory: 'EducationalApplication',
-    operatingSystem: 'Windows 10, Windows 11',
+    operatingSystem: 'Windows 10, Windows 11, macOS 13',
     softwareVersion: VERSION,
     downloadUrl: DOWNLOAD,
     inLanguage: Object.keys(texts),
@@ -185,7 +190,7 @@ ${leaving[1].map(([what, why]) => `<div><dt>${say(what)}</dt><dd>${say(why)}</dd
 <img src="images/icon.png" alt="" width="112" height="112" loading="lazy">
 <h2>${say(end[0])}<span class="caret"></span></h2>
 ${get(text, language)}
-<p class="hint">${say(end[1])}</p>
+<p class="hint for-windows">${say(end[1])}</p>
 </section>
 </main>
 ${foot(language, HOME)}
@@ -226,6 +231,26 @@ ${foot(language, SUPPORT)}
 `
 }
 
+/** Which file to take on a Mac, and how to open the app for the first time. */
+function mac (language) {
+  const { title, description, lead, steps, chips, apple } = texts[language].mac
+  const say = part => plain(part, language)
+  return `${head({ language, title, description, files: MAC, script: 'beam.js' })}<body class="join mac">
+<main>
+<a href="${HOME[language] || '.'}" aria-label="Slashbeam">${logo}</a>
+<h1>${say(title)}</h1>
+<p class="lead">${say(lead)}</p>
+<ol>
+${steps.map(([heading, about], i) => `<li><h2>${say(heading)}</h2><p>${say(about)}</p>${i ? '' : `
+<p class="chips">${DOWNLOADS.map((file, i) => `<a class="button${i ? ' plain' : ''}" href="${file}"><span>${say(chips[i])}</span></a>`).join('')}</p>`}</li>`).join('\n')}
+</ol>
+<div class="secret"><a href="${apple[1]}">${say(apple[0])}</a>${languages(language, MAC)}</div>
+</main>
+</body>
+</html>
+`
+}
+
 const join = () => `${head({ language: 'en', title: `${texts.en.join.title} – Slashbeam`, description: texts.en.join.lead, script: 'join.js', robots: true })}<body class="join">
 <main>
 <a href=".">${logo}</a>
@@ -257,11 +282,12 @@ fs.cpSync('assets', 'docs', { recursive: true })
 for (const language of Object.keys(texts)) {
   fs.writeFileSync(`docs/${HOME[language] || 'index'}.html`, page(language))
   fs.writeFileSync(`docs/${SUPPORT[language]}.html`, support(language))
+  fs.writeFileSync(`docs/${MAC[language]}.html`, mac(language))
 }
 fs.writeFileSync('docs/join.html', join())
 fs.writeFileSync('docs/404.html', missing())
 for (const file of ['style.css', 'beam.js', 'support.js']) fs.copyFileSync(file, `docs/${file}`)
-fs.writeFileSync('docs/join.js', fs.readFileSync('join.js', 'utf8').replace('const TEXTS = {}', () => `const TEXTS = ${JSON.stringify(Object.fromEntries(Object.entries(texts).map(([language, { join, download }]) => [language, { ...join, download }])))}`))
+fs.writeFileSync('docs/join.js', fs.readFileSync('join.js', 'utf8').replace('const TEXTS = {}', () => `const TEXTS = ${JSON.stringify(Object.fromEntries(Object.entries(texts).map(([language, { join, download, mac }]) => [language, { ...join, download, mac: [mac.download, MAC[language]] }])))}`))
 // Browsers keep files for a while. So a page says which version of its style and script it needs, or it could get the ones from before it.
 const versionOf = file => createHash('sha256').update(fs.readFileSync(`docs/${file}`)).digest('hex').slice(0, 8)
 for (const page of fs.readdirSync('docs').filter(name => name.endsWith('.html'))) {
@@ -280,5 +306,5 @@ fs.writeFileSync('docs/version.json', `${JSON.stringify(NEWEST)}\n`) // Slashbea
 fs.writeFileSync('docs/CNAME', 'slashbeam.com') // the address it has
 fs.writeFileSync('docs/.nojekyll', '') // the files are finished as they are
 fs.writeFileSync('docs/robots.txt', `User-agent: *\nAllow: /\nSitemap: ${SITE}/sitemap.txt\n`)
-fs.writeFileSync('docs/sitemap.txt', `${[HOME, SUPPORT].flatMap(Object.values).map(path => `${SITE}/${path}`).join('\n')}\n`)
+fs.writeFileSync('docs/sitemap.txt', `${[HOME, SUPPORT, MAC].flatMap(Object.values).map(path => `${SITE}/${path}`).join('\n')}\n`)
 console.log(`docs/ is ready, and says that version ${VERSION} is the newest${NEWEST.windows ? '' : '. Its installer isn’t signed, so people get it from the website'}`)
