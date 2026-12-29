@@ -1,5 +1,5 @@
 // Takes the pictures of the app that the website shows, with the app that is next to it: three people write a paper together.
-// node pictures/take.js en|fr|ar [dark]
+// node pictures/take.js en|fr|ar [dark]. With `store` after that, it takes those for the Microsoft Store instead, into a folder of that name.
 import fs from 'node:fs'
 import os from 'node:os'
 import { join } from 'node:path'
@@ -19,8 +19,10 @@ const { listFiles } = await from('src/shared/tree.js')
 const { launch } = await from('test/app.js')
 const { until } = await from('test/helpers.js')
 
-const [language, mode] = process.argv.slice(2)
-const [WIDTH, HEIGHT] = [1360, 850]
+const [language, ...modes] = process.argv.slice(2)
+const mode = modes.includes('dark') ? 'dark' : 'light'
+const isStore = modes.includes('store')
+const [WIDTH, HEIGHT] = isStore ? [1600, 900] : [1360, 850]
 
 const FORMULA = String.raw`\begin{equation}
   f(\tau) = \frac{1}{8\pi}
@@ -33,7 +35,7 @@ const END = String.raw`\bibliographystyle{plain}
 `
 /** `at` is where the other two are writing, `mine` is in the line that the first one is in, and `top` is how far the text is scrolled. */
 const DOCS = {
-  en: { name: 'Gravitational waves', me: 'Ana Ruiz', others: ['Ben Okafor', 'Cleo Martin'], at: ['tells us how heavy', '\\mathcal{M}$ depends'], mine: 'Two black holes that', top: 262, main: String.raw`\documentclass[11pt]{article}
+  en: { name: 'Gravitational waves', me: 'Ana Ruiz', others: ['Ben Okafor', 'Cleo Martin'], at: ['tells us how heavy', '\\mathcal{M}$ depends'], mine: 'Two black holes that', top: 296, main: String.raw`\documentclass[11pt]{article}
 \usepackage{amsmath, graphicx}
 \usepackage[hidelinks]{hyperref}
 
@@ -192,7 +194,22 @@ await page.mouse.move(700, 5)
 await new Promise(resolve => setTimeout(resolve, 1500)) // until everything has faded in, and the project is up to date with everybody
 
 const picture = await page.screenshot()
-for (const [scale, ending, quality] of [[1, '', 0.86], [2, '@2x', 0.82]]) {
+if (isStore) {
+  const folder = join(HERE, 'store')
+  const keep = (name, bytes) => { fs.mkdirSync(folder, { recursive: true }); fs.writeFileSync(join(folder, `${language}-${name}.png`), bytes) }
+  const take = async name => { await new Promise(resolve => setTimeout(resolve, 700)); keep(name, await page.screenshot()) }
+  keep(`1-together${mode === 'dark' ? '-dark' : ''}`, picture)
+  if (mode === 'light') {
+    await page.click(`.top >> text=${t`Share`}`)
+    await page.waitForSelector('dialog input.code')
+    await take('2-share')
+    await page.click(`dialog >> text="${t`Done`}"`)
+    await app.answer({ menu: undefined }) // so that it stays open
+    await page.click('.top .title')
+    await take('3-project')
+  }
+}
+for (const [scale, ending, quality] of isStore ? [] : [[1, '', 0.86], [2, '@2x', 0.82]]) {
   const webp = await page.evaluate(async ([png, width, height, quality]) => {
     const image = await createImageBitmap(new Blob([Uint8Array.from(atob(png), letter => letter.charCodeAt())]), { resizeWidth: width, resizeHeight: height, resizeQuality: 'high' })
     const canvas = new OffscreenCanvas(width, height)
