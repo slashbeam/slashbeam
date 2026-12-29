@@ -54,7 +54,7 @@ nav a:hover, nav a[aria-current] { opacity: 1; }
 
 /* The first screen. Both sheets hold the same words at the same places, and the beam decides which of them shows. It stays in place while --passed goes from 0 to 1. */
 .hero { --beam: 50%; --passed: 0; --unit: min(1vw, 1.62svh); --block: calc(66 * var(--unit)); height: 180svh; }
-.stage { position: sticky; top: 0; height: 100svh; min-height: 560px; overflow: hidden; }
+.stage { position: sticky; top: 0; height: 100svh; min-height: 560px; overflow: hidden; touch-action: pan-y pinch-zoom; }
 .sheet { position: absolute; inset: 0; display: flex; flex-direction: column; padding: 0 var(--edge); }
 .source { background: var(--night); color: var(--cream); clip-path: inset(0 calc(100% - var(--beam)) 0 0); }
 .page { background: #fff; color: var(--black); clip-path: inset(0 0 0 var(--beam)); }
@@ -69,7 +69,7 @@ nav a:hover, nav a[aria-current] { opacity: 1; }
 .source::after { content: ''; position: absolute; inset-block: 0; inset-inline-end: calc(100% - var(--beam)); width: min(30vw, 420px); background: linear-gradient(to left, rgb(246 200 95 / .13), rgb(246 200 95 / .03) 45%, transparent); opacity: calc(1.6 - 1.6 * var(--passed)); pointer-events: none; }
 [dir=rtl] .source::after { background: linear-gradient(to right, rgb(246 200 95 / .13), rgb(246 200 95 / .03) 45%, transparent); }
 
-.beam { position: absolute; inset-block: 0; inset-inline-start: var(--beam); width: 44px; margin-inline-start: -22px; opacity: calc(8 - 8 * var(--passed)); cursor: col-resize; touch-action: pan-y; outline: none; }
+.beam { position: absolute; inset-block: 0; inset-inline-start: var(--beam); width: 44px; margin-inline-start: -22px; opacity: calc(8 - 8 * var(--passed)); pointer-events: none; outline: none; }
 .beam::before { content: ''; position: absolute; inset: 0 20px; background: var(--gold); }
 .beam::after { content: ''; position: absolute; inset: 0 7px; border: solid var(--gold); border-width: 4px 0; }
 .beam:focus-visible::before { inset-inline: 18px; }

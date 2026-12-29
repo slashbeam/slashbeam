@@ -1,5 +1,5 @@
 // The beam at the top of the page: on one side of it is the LaTeX source, on the other the finished page.
-// It follows the mouse, and can be dragged. When somebody scrolls, it moves all the way to one side, while the screen
+// It follows the mouse as far as the next link, and a finger can drag it, but it never catches a click. When somebody scrolls, it moves all the way to one side, while the screen
 // stays in place. Then all of it has the colour of what follows, and there is no edge between them.
 const hero = document.querySelector('.hero')
 const [stage, beam] = ['.stage', '.beam'].map(part => hero?.querySelector(part))
@@ -60,14 +60,14 @@ if (hero) {
   document.fonts.ready.then(fit)
   let dragging = false
   hero.addEventListener('pointermove', event => {
-    if (dragging || (event.pointerType === 'mouse' && !calm)) go(placeOf(event), dragging ? 40 : 7)
+    if (dragging || (event.pointerType === 'mouse' && !calm && !event.target.closest('a'))) go(placeOf(event), dragging ? 40 : 7)
   })
   hero.addEventListener('pointerleave', () => { if (!dragging) go(REST, 4) })
-  beam.addEventListener('pointerdown', event => {
-    dragging = true
-    beam.setPointerCapture(event.pointerId)
+  hero.addEventListener('pointerdown', ({ clientX }) => {
+    const { left, right } = beam.getBoundingClientRect()
+    dragging = clientX > left && clientX < right
   })
-  for (const name of ['pointerup', 'pointercancel']) beam.addEventListener(name, () => { dragging = false })
+  for (const name of ['pointerup', 'pointercancel']) addEventListener(name, () => { dragging = false })
   beam.addEventListener('keydown', ({ key }) => {
     const step = { ArrowLeft: -5, ArrowRight: 5 }[key]
     if (step) go(aim + (document.dir === 'rtl' ? -step : step))
