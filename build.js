@@ -102,12 +102,10 @@ ${get(texts[language], language, hidden)}
 </div>`
 }
 
-/** The one for Windows, unless the visitor has a Mac: see beam.js. */
+/** One for Windows and one for macOS, side by side. On a Mac, that one comes first: see beam.js. */
 const get = ({ download, needs, phone, mac }, language, hidden = '') => `<div class="get">
-<a class="button for-windows" href="${DOWNLOAD}"${hidden}><span>${plain(download, language)}</span></a>
-<a class="button for-mac" href="${MAC[language]}"${hidden}><span>${plain(mac.download, language)}</span></a>
-<p class="needs for-windows">${plain(needs, language)} <a href="${MAC[language]}"${hidden}>${plain(mac.link, language)}</a></p>
-<p class="needs for-mac">${plain(mac.needs, language)} <a href="${DOWNLOAD}"${hidden}>${plain(mac.other, language)}</a></p>
+${[[DOWNLOAD, download, needs], [MAC[language], mac.download, mac.needs]].map(([file, label, needs]) =>
+    `<p class="one"><a class="button" href="${file}"${hidden}><span>${plain(label, language)}</span></a><span>${plain(needs, language)}</span></p>`).join('\n')}
 <p class="phone">${plain(phone, language)}</p>
 </div>`
 
@@ -152,7 +150,7 @@ function page (language) {
     applicationCategory: 'EducationalApplication',
     operatingSystem: 'Windows 10, Windows 11, macOS 13',
     softwareVersion: VERSION,
-    downloadUrl: DOWNLOAD,
+    downloadUrl: [DOWNLOAD, ...DOWNLOADS],
     inLanguage: Object.keys(texts),
     offers: { '@type': 'Offer', price: 0, priceCurrency: 'USD' }
   }
@@ -191,7 +189,7 @@ ${leaving[1].map(([what, why]) => `<div><dt>${say(what)}</dt><dd>${say(why)}</dd
 <img src="images/icon.png" alt="" width="112" height="112" loading="lazy">
 <h2>${say(end[0])}<span class="caret"></span></h2>
 ${get(text, language)}
-<p class="hint for-windows">${say(end[1])}</p>
+<p class="hint">${say(end[1])}</p>
 </section>
 </main>
 ${foot(language, HOME)}
@@ -269,7 +267,7 @@ function mac (language) {
 <p class="lead">${say(lead)}</p>
 <ol>
 ${steps.map(([heading, about], i) => `<li><h2>${say(heading)}</h2><p>${say(about)}</p>${i ? '' : `
-<p class="chips">${DOWNLOADS.map((file, i) => `<a class="button${i ? ' plain' : ''}" href="${file}"><span>${say(chips[i])}</span></a>`).join('')}</p>`}</li>`).join('\n')}
+<p class="chips">${DOWNLOADS.map((file, i) => `<a class="button" href="${file}"><span>${say(chips[i])}</span></a>`).join('')}</p>`}</li>`).join('\n')}
 </ol>
 <div class="secret"><a href="${apple[1]}">${say(apple[0])}</a>${languages(language, MAC)}</div>
 </main>

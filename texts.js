@@ -10,19 +10,17 @@ export default {
   en: {
     name: 'English',
     title: 'Slashbeam: free collaborative LaTeX editor that works offline',
-    description: 'A free LaTeX editor for Windows and the Mac, for writing together in real time on your own computers. Local files, no account, no server in between, and it works offline.',
+    description: 'A free LaTeX editor for Windows and macOS, for writing together in real time on your own computers. Local files, no account, no server in between, and it works offline.',
     headline: [['Write', 'together', 'in', LATEX(',')], ['on', 'your', 'own', 'computers.']],
     lead: 'Slashbeam is a free collaborative LaTeX editor that runs on your own computer. Your files stay in a normal folder, the PDF is made offline, and changes go straight from one person to the next. No account, and as many people as you like.',
     slider: 'Between the LaTeX source and the finished page',
     download: 'Download for Windows',
-    needs: 'Windows 10 or 11.',
+    needs: 'Windows 10 or 11',
     mac: {
-      title: 'Slashbeam for the Mac',
+      title: 'Slashbeam for macOS',
       description: 'Slashbeam for Macs with an Apple chip or an Intel processor: the download, and how to open it the first time.',
-      download: 'Download for the Mac',
-      needs: 'macOS 13 or newer.',
-      other: 'For Windows',
-      link: 'For the Mac',
+      download: 'Download for macOS',
+      needs: 'macOS 13 or newer',
       lead: 'It’s free here, too. Its maker isn’t registered with Apple, which costs money every year. So your Mac wants you to allow it once.',
       steps: [
         ['Pick the one for your Mac', 'In the Apple menu, “About This Mac” says what it has. An M and a number is an Apple chip.'],
@@ -51,7 +49,7 @@ export default {
       ['A look for news', 'Once a day, the app asks this website for the number of its newest version.'],
       ['Nothing else', 'No account, no statistics, no advertising.']
     ]],
-    end: ['Start writing', 'Slashbeam is new, and its maker isn’t registered with Microsoft yet. So Windows may stop the first start with a warning. Choose “More info”, and then “Run anyway”.'],
+    end: ['Start writing', 'Slashbeam is new, and doesn’t have a paid certificate. So Windows may stop the first start with a warning: choose “More info”, and then “Run anyway”. macOS wants you to allow it once, and the next page shows how.'],
     privacy: {
       name: 'Privacy',
       description: 'What Slashbeam and this website know about you, which is next to nothing.',
@@ -78,7 +76,7 @@ export default {
       tips: ['It helps us to know', ['what you did just before,', 'what happened, and what you expected,', 'your version, which is at the bottom of “{Settings}”,', 'and if it’s about the PDF, what LaTeX said. The menu of the project has that, under “{Read everything LaTeX said}”.']],
       open: ['Rather in public?', 'On GitHub, others can see it and join in. That takes a free account there. Leave out whatever is private.', 'Problems and ideas on GitHub'],
       answers: ['Maybe it’s one of these', [
-        ['Windows warns me at the first start', 'Slashbeam is new, and its maker isn’t registered with Microsoft yet. Choose “More info”, and then “Run anyway”.'],
+        ['Windows warns me at the first start', 'Slashbeam is new, and doesn’t have a paid certificate that tells Windows who made it. Choose “More info”, and then “Run anyway”.'],
         ['My Mac doesn’t open it', 'Its maker isn’t registered with Apple, so the Mac wants you to allow it once. After it has refused, go to System Settings, Privacy & Security, scroll down to Security, and click “Open Anyway”.'],
         ['My changes don’t reach the others', 'They go straight from one computer to the next. So both have to be online with Slashbeam running, even if its window is closed. In some networks, such as those of companies, computers can’t reach each other directly. Then open “{Share}”, and pick a shared folder under “{Never online at the same time?}”. Everyone in the project does that once.'],
         ['I asked to join, and nothing happens', 'Somebody who can edit the project has to let you in, while you’re both online with Slashbeam running. Until then, it goes on asking by itself. If you click on the project that is waiting, you can send them an email, too. If your networks don’t let you connect, it says so. Then another one often helps, such as a phone’s hotspot.'],
@@ -111,19 +109,17 @@ export default {
   fr: { // with a space that doesn't break before : ; ? ! and inside of « »
     name: 'Français',
     title: 'Slashbeam : éditeur LaTeX collaboratif et gratuit, même hors ligne',
-    description: 'Un éditeur LaTeX gratuit pour Windows et Mac, pour écrire à plusieurs en temps réel, chacun sur son ordinateur. Fichiers locaux, sans compte ni serveur, même hors ligne.',
+    description: 'Un éditeur LaTeX gratuit pour Windows et macOS, pour écrire à plusieurs en temps réel, chacun sur son ordinateur. Fichiers locaux, sans compte ni serveur, même hors ligne.',
     headline: [['Écrivez', 'ensemble', 'en', LATEX(',')], ['chacun', 'sur', 'son', 'ordinateur.']],
     lead: 'Slashbeam est un éditeur LaTeX collaboratif et gratuit, installé sur votre ordinateur. Vos fichiers restent dans un dossier normal, le PDF se fait hors ligne, et les modifications passent directement d’une personne à l’autre. Sans compte, et pour autant de personnes que vous voulez.',
     slider: 'Entre le code LaTeX et la page finie',
     download: 'Télécharger pour Windows',
-    needs: 'Windows 10 ou 11.',
+    needs: 'Windows 10 ou 11',
     mac: {
-      title: 'Slashbeam pour Mac',
+      title: 'Slashbeam pour macOS',
       description: 'Slashbeam pour les Mac avec une puce Apple ou un processeur Intel : le téléchargement, et comment l’ouvrir la première fois.',
-      download: 'Télécharger pour Mac',
-      needs: 'macOS 13 ou plus récent.',
-      other: 'Pour Windows',
-      link: 'Pour Mac',
+      download: 'Télécharger pour macOS',
+      needs: 'macOS 13 ou plus récent',
       lead: 'Ici aussi, c’est gratuit. Son auteur n’est pas enregistré auprès d’Apple, ce qui coûte de l’argent chaque année. Votre Mac vous demande donc de l’autoriser une fois.',
       steps: [
         ['Choisissez celui de votre Mac', 'Dans le menu Apple, « À propos de ce Mac » dit ce qu’il a. Un M et un chiffre, c’est une puce Apple.'],
@@ -152,7 +148,7 @@ export default {
       ['Un coup d’œil aux nouveautés', 'Une fois par jour, l’application demande à ce site le numéro de sa dernière version.'],
       ['Rien d’autre', 'Pas de compte, pas de statistiques, pas de publicité.']
     ]],
-    end: ['Commencez à écrire', 'Slashbeam est tout nouveau, et son auteur n’est pas encore enregistré auprès de Microsoft. Windows peut donc afficher un avertissement au premier lancement. Choisissez « Informations complémentaires », puis « Exécuter quand même ».'],
+    end: ['Commencez à écrire', 'Slashbeam est tout nouveau, et n’a pas de certificat payant. Windows peut donc afficher un avertissement au premier lancement : choisissez « Informations complémentaires », puis « Exécuter quand même ». macOS vous demande de l’autoriser une fois, et la page suivante montre comment.'],
     privacy: {
       name: 'Confidentialité',
       description: 'Ce que Slashbeam et ce site savent de vous : presque rien.',
@@ -179,7 +175,7 @@ export default {
       tips: ['Il nous est utile de savoir', ['ce que vous avez fait juste avant,', 'ce qui s’est passé, et ce que vous attendiez,', 'votre version, qui est en bas des « {Settings} »,', 'et pour un problème de PDF, ce que LaTeX a dit. C’est dans le menu du projet, sous « {Read everything LaTeX said} ».']],
       open: ['Plutôt en public ?', 'Sur GitHub, d’autres peuvent le voir et participer. Il faut y avoir un compte gratuit. N’y mettez rien de privé.', 'Problèmes et idées sur GitHub'],
       answers: ['C’est peut-être déjà ici', [
-        ['Windows affiche un avertissement au premier lancement', 'Slashbeam est tout nouveau, et son auteur n’est pas encore enregistré auprès de Microsoft. Choisissez « Informations complémentaires », puis « Exécuter quand même ».'],
+        ['Windows affiche un avertissement au premier lancement', 'Slashbeam est tout nouveau, et n’a pas de certificat payant qui dise à Windows qui l’a fait. Choisissez « Informations complémentaires », puis « Exécuter quand même ».'],
         ['Mon Mac ne l’ouvre pas', 'Son auteur n’est pas enregistré auprès d’Apple, le Mac vous demande donc de l’autoriser une fois. Après son refus, allez dans Réglages Système, Confidentialité et sécurité, descendez jusqu’à Sécurité, et cliquez sur « Ouvrir quand même ».'],
         ['Mes modifications n’arrivent pas chez les autres', 'Elles passent directement d’un ordinateur à l’autre. Les deux doivent donc être en ligne avec Slashbeam en marche, même si sa fenêtre est fermée. Dans certains réseaux, comme ceux des entreprises, les ordinateurs ne peuvent pas se joindre directement. Ouvrez alors « {Share} », et choisissez un dossier partagé sous « {Never online at the same time?} ». Chacun dans le projet le fait une fois.'],
         ['J’ai demandé à entrer, et rien ne se passe', 'Quelqu’un qui peut modifier le projet doit vous laisser entrer, pendant que vous êtes tous les deux en ligne avec Slashbeam en marche. En attendant, la demande continue toute seule. En cliquant sur le projet en attente, vous pouvez aussi lui envoyer un e-mail. Si vos réseaux ne vous laissent pas vous connecter, Slashbeam le dit. Un autre aide alors souvent, comme le partage de connexion d’un téléphone.'],
@@ -217,14 +213,12 @@ export default {
     lead: 'Slashbeam محرر LaTeX مجاني للكتابة الجماعية يعمل على حاسوبك. تبقى ملفاتك في مجلد عادي، ويُصنع ملف PDF دون إنترنت، وتنتقل التغييرات مباشرة من شخص إلى آخر. بلا حساب، ولأي عدد.',
     slider: 'بين نص LaTeX والصفحة النهائية',
     download: 'تنزيل لنظام Windows',
-    needs: 'Windows 10 أو 11.',
+    needs: 'Windows 10 أو 11',
     mac: {
-      title: 'Slashbeam لأجهزة Mac',
+      title: 'Slashbeam لنظام macOS',
       description: 'Slashbeam لأجهزة Mac بشريحة Apple أو بمعالج Intel: التنزيل، وكيفية فتحه أول مرة.',
-      download: 'تنزيل لأجهزة Mac',
-      needs: 'macOS 13 أو أحدث.',
-      other: 'لنظام Windows',
-      link: 'لأجهزة Mac',
+      download: 'تنزيل لنظام macOS',
+      needs: 'macOS 13 أو أحدث',
       lead: 'هو مجاني هنا أيضًا. صانعه غير مسجّل لدى Apple، فذلك يكلّف مالًا كل سنة. لذلك يطلب منك جهاز Mac أن تسمح به مرة واحدة.',
       steps: [
         ['اختر النسخة المناسبة لجهازك', 'في قائمة Apple، يبيّن «حول هذا الـ Mac» ما فيه. الحرف M مع رقم يعني شريحة Apple.'],
@@ -253,7 +247,7 @@ export default {
       ['السؤال عن الجديد', 'مرة في اليوم، يسأل التطبيق هذا الموقع عن رقم أحدث إصدار.'],
       ['لا شيء غير ذلك', 'لا حساب، ولا إحصاءات، ولا إعلانات.']
     ]],
-    end: ['ابدأ الكتابة', 'Slashbeam جديد، وصانعه غير مسجّل لدى Microsoft بعد. لذلك قد يعرض Windows تحذيرًا عند أول تشغيل. اختر «مزيد من المعلومات»، ثم «التشغيل على أي حال».'],
+    end: ['ابدأ الكتابة', 'Slashbeam جديد، وليست لديه شهادة مدفوعة. لذلك قد يعرض Windows تحذيرًا عند أول تشغيل: اختر «مزيد من المعلومات»، ثم «التشغيل على أي حال». أما macOS فيطلب منك أن تسمح به مرة واحدة، والصفحة التالية تبيّن كيف.'],
     privacy: {
       name: 'الخصوصية',
       description: 'ما يعرفه Slashbeam وهذا الموقع عنك: لا شيء تقريبًا.',
@@ -280,7 +274,7 @@ export default {
       tips: ['يفيدنا أن نعرف', ['ما فعلته قبل ذلك مباشرة،', 'وما حدث، وما كنت تتوقعه،', 'وإصدارك، وتجده في أسفل «{Settings}»،', 'وإن كانت المشكلة في ملف PDF، فما قاله LaTeX. تجده في قائمة المشروع، تحت «{Read everything LaTeX said}».']],
       open: ['تفضّل الكتابة علنًا؟', 'على GitHub يمكن للآخرين أن يروا ما كتبت ويشاركوا. يلزمك حساب مجاني هناك. لا تكتب فيه شيئًا خاصًا.', 'مشكلات وأفكار على GitHub'],
       answers: ['ربما تجد الجواب هنا', [
-        ['يعرض Windows تحذيرًا عند أول تشغيل', 'Slashbeam جديد، وصانعه غير مسجّل لدى Microsoft بعد. اختر «مزيد من المعلومات»، ثم «التشغيل على أي حال».'],
+        ['يعرض Windows تحذيرًا عند أول تشغيل', 'Slashbeam جديد، وليست لديه شهادة مدفوعة تخبر Windows بمن صنعه. اختر «مزيد من المعلومات»، ثم «التشغيل على أي حال».'],
         ['جهاز Mac لا يفتحه', 'صانعه غير مسجّل لدى Apple، لذلك يطلب منك Mac أن تسمح به مرة واحدة. بعد أن يرفض فتحه، انتقل إلى إعدادات النظام، ثم الخصوصية والأمن، وانزل إلى الأمن، وانقر على «فتح على أية حال».'],
         ['لا تصل تغييراتي إلى الآخرين', 'تنتقل التغييرات مباشرة من حاسوب إلى آخر. لذلك يجب أن يكون كلاكما متصلًا بالإنترنت وSlashbeam يعمل، ولو كانت نافذته مغلقة. في بعض الشبكات، كشبكات الشركات، لا تستطيع الحواسيب الوصول إلى بعضها مباشرة. افتح عندها «{Share}»، واختر مجلدًا مشتركًا تحت «{Never online at the same time?}». يفعل ذلك كل من في المشروع مرة واحدة.'],
         ['طلبت الانضمام، ولا يحدث شيء', 'يجب أن يسمح لك بالدخول شخص يمكنه تعديل المشروع، بينما تكونان متصلين بالإنترنت وSlashbeam يعمل لديكما. وحتى ذلك الحين يستمر الطلب من تلقاء نفسه. وإذا نقرت على المشروع المنتظر، يمكنك أيضًا أن ترسل إليه بريدًا إلكترونيًا. وإن لم تسمح شبكتاكما بالاتصال بينكما، يخبرك Slashbeam بذلك. وغالبًا ما تفيد عندها شبكة أخرى، مثل نقطة اتصال الهاتف.'],

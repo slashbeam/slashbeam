@@ -1,8 +1,8 @@
 // The beam at the top of the page: on one side of it is the LaTeX source, on the other the finished page.
 // It follows the mouse as far as the next link, and a finger can drag it, but it never catches a click. When somebody scrolls, it moves all the way to one side, while the screen
 // stays in place. Then all of it has the colour of what follows, and there is no edge between them.
-// On a Mac, the download is the one for the Mac. An iPad says that it is one, too, but it has a screen to touch.
-document.documentElement.classList.toggle('on-mac', navigator.platform.startsWith('Mac') && navigator.maxTouchPoints < 2)
+// On a Mac, the download for macOS comes first.
+if (navigator.platform.startsWith('Mac')) for (const get of document.querySelectorAll('.get')) get.prepend(get.children[1])
 
 const hero = document.querySelector('.hero')
 const [stage, beam] = ['.stage', '.beam'].map(part => hero?.querySelector(part))
