@@ -299,7 +299,6 @@ details p { max-width: 36em; padding: 0 44px 26px 0; color: var(--soft); font-si
 @media (max-width: 600px) {
   .get { grid-template-columns: 1fr; }
   .hero { --block: 100%; }
-  .hero .get { row-gap: 12px; }
   .app { width: var(--wide); }
   .app picture { --at: 216; --size: 480; --high: 500; display: block; position: relative; overflow: hidden; width: 86%; aspect-ratio: var(--size) / var(--high); border-radius: 12px; box-shadow: 0 0 0 1px light-dark(rgb(20 20 20 / .1), rgb(255 255 255 / .12)), 0 24px 50px -12px light-dark(rgb(20 20 20 / .3), rgb(0 0 0 / .8)); }
   .app .paper { --at: 721; --size: 601; --high: 522; display: block; width: 82%; margin-block: -24% 0; margin-inline: auto 0; }
@@ -316,7 +315,8 @@ details p { max-width: 36em; padding: 0 44px 26px 0; color: var(--soft); font-si
 }
 
 /* Where the first screen is small, what a computer needs is only said at the end of the page. */
-@media (max-width: 600px), (max-height: 800px) { .hero .one > span { display: none; } }
+@media (max-height: 700px), (max-width: 600px) and (max-height: 740px) { .hero .one > span { display: none; } }
+@media (min-width: 601px) and (max-height: 800px) { :lang(ar) .hero .one > span { display: none; } } /* its lines are higher */
 /* A small phone only has room for the words. */
 /* On a phone, the words need nearly all of it. */
 @media (max-width: 600px) { .signs span:is(:nth-child(1), :nth-child(3), :nth-child(7), :nth-child(9)) { display: none; } }
