@@ -7,7 +7,7 @@ A LaTeX editor for people who write together on their own computers: [slashbeam.
 
 ## The website
 
-It is what's in this repository. `node build.js` puts the pages in three languages into `docs`, which is the folder that GitHub Pages shows. What they say is in `texts.js`. The logo, the licences, and what the help calls the app's buttons come from the app itself, which has to be next to this folder, as `slashbeam`.
+It is what's in this repository. `node build.js` puts the pages in four languages into `docs`, which is the folder that GitHub Pages shows. What they say is in `texts.js`. The logo, the licences, and what the help calls the app's buttons come from the app itself, which has to be next to this folder, as `slashbeam`.
 
 `node build.js 1.2.3` also makes `docs/version.json` say that this is the newest version, and then everyone who has the app gets to know. So do that after the release is there, not before. If the app's `sign.js` has signed the installer, that goes along, and the app can install it with one click. The script makes sure that the release has exactly this installer.
 

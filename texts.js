@@ -1,4 +1,4 @@
-// Everything the website says, in its three languages. build.js puts it into the pages.
+// Everything the website says, in its four languages. build.js puts it into the pages.
 //
 // The text at the top is there twice, as LaTeX source and as the finished page. Where those differ, a word is [source, page].
 // In `writing`, what stands between | is just being typed, by one after the other of the three people.
@@ -302,6 +302,105 @@ export default {
       again: 'اطلب الرابط مرة أخرى، وانسخه كاملًا.'
     },
     missing: ['لا يوجد شيء هنا', 'الذهاب إلى البداية']
+  },
+
+  tr: { // The app itself doesn't speak Turkish yet. So its buttons and its picture are the English ones.
+    name: 'Türkçe',
+    title: 'Slashbeam: çevrimdışı da çalışan ücretsiz ortak LaTeX editörü',
+    description: 'Windows ve macOS için ücretsiz LaTeX editörü. Kendi bilgisayarlarınızda, aynı anda birlikte yazın. Yerel dosyalar, hesap yok, arada sunucu yok, internetsiz de çalışır.',
+    headline: [['Birlikte', LATEX(',')], ['kendi', 'bilgisayarınızda.']],
+    lead: 'Slashbeam, kendi bilgisayarınızda çalışan ücretsiz bir ortak LaTeX editörüdür. Dosyalarınız normal bir klasörde kalır, PDF internetsiz hazırlanır ve değişiklikler doğrudan kişiden kişiye gider. Hesap yok, abonelik yok, kişi sınırı yok.',
+    slider: 'LaTeX kaynağı ile bitmiş sayfa arasında',
+    download: 'Windows için indir',
+    needs: 'Windows 10 veya 11',
+    mac: {
+      title: 'macOS için Slashbeam',
+      description: 'Apple çipli veya Intel işlemcili Mac’ler için Slashbeam: indirme ve ilk açılışta yapılacaklar.',
+      download: 'macOS için indir',
+      needs: 'macOS 13 veya üstü',
+      lead: 'Burada da ücretsiz. Geliştiricisi Apple’a kayıtlı değil, çünkü bu her yıl para istiyor. Bu yüzden Mac’iniz bir kez izin vermenizi ister.',
+      steps: [
+        ['Mac’inize uygun olanı seçin', 'Apple menüsündeki “Bu Mac Hakkında” hangisi olduğunu gösterir. M harfi ve bir sayı, Apple çipi demektir.'],
+        ['Uygulamalar klasörüne koyun', 'Dosyayı açın ve Slashbeam’i yanındaki klasörün üzerine sürükleyin.'],
+        ['Bir kez izin verin', 'Slashbeam’i açın. Mac, uygulamayı doğrulayamadığını söyler. Bu mesajı, uygulamayı çöp sepetine taşımadan kapatın. Sonra Sistem Ayarları’nda Gizlilik ve Güvenlik bölümüne girin, Güvenlik kısmına inin ve “Yine de Aç”ı tıklayın.']
+      ],
+      chips: ['Apple çipi', 'Intel'],
+      apple: ['Apple bu konuda ne diyor', 'https://support.apple.com/tr-tr/guide/mac-help/mh40616/mac']
+    },
+    phone: 'Slashbeam, Windows veya macOS yüklü bilgisayarlarda çalışır. İndirmek için slashbeam.com adresini orada açın.',
+    picture: 'Üç kişi Slashbeam’de bir makale yazıyor: dosyalar, içinde iki imleç daha olan LaTeX metni ve bitmiş sayfa.',
+    caption: 'Bir tarafta siz yazarsınız, diğer tarafta bitmiş sayfalar belirir.',
+    parts: [
+      ['Birlikte, hesap açmadan', 'Birine bağlantı gönderin. Katılmak istediğinde, yalnızca okuyabileceğini mi yoksa düzenleyebileceğini de mi siz seçersiniz. Herkes diğerlerinin yazdıklarını anında görür. Değişiklikler şifrelenir ve doğrudan bilgisayarlarınız arasında gider. Hiçbir sunucu okumaz, parası ödenecek bir sunucu da yoktur.'],
+      ['Dosyalarınız dosya olarak kalır', 'Proje, normal bir klasördür. Elinizdeki LaTeX belgelerini, tek bir dosya bile olsa, açabilirsiniz. Başka programlar da aynı anda üzerinde çalışabilir. İnternet yokken sizin için hiçbir şey değişmez.'],
+      ['LaTeX zaten içinde', 'Önceden bir şey kurmanız gerekmez. 4.000’den fazla paket birlikte gelir, belgenin istediği diğerleri ise bir kez indirilir. Bilgisayarınızda zaten LaTeX varsa Slashbeam onu kullanır.'],
+      ['Menüler henüz Türkçe değil', 'Uygulama şimdilik İngilizce, Fransızca ve Arapça konuşuyor. Belgelerinizi ise Türkçe de yazabilirsiniz.']
+    ],
+    people: ['Elif', 'Mert', 'Zeynep'],
+    writing: ['\\section{|Sonuçlar|}', 'Frekansın |nasıl arttığı|', 'bize |iki kütleyi| anlatır.'],
+    folder: ['Tez', ['main.tex', 'az önce'], ['references.bib', 'dün'], ['bolumler/', 'pazartesi'], ['sekiller/', 'geçen hafta'], ['main.pdf', 'az önce']],
+    leaving: ['Bilgisayarınızdan neler çıkar', [
+      ['Değişiklikleriniz', 'Şifreli olarak, yalnızca projedeki kişilere.'],
+      ['İnternet adresiniz', 'Bilgisayarlar birbirini herkese açık bir ağ olan Hyperswarm üzerinden bulur. Bu ağ adreslerini görür, ama kim olduğunuzu ve ne yazdığınızı görmez.'],
+      ['Paket istekleri', 'Bir belge uygulamada olmayan bir paket istediğinde, paket LaTeX’in kendi arşivi CTAN’dan gelir.'],
+      ['Yenilik kontrolü', 'Uygulama günde bir kez bu siteye en yeni sürümün numarasını sorar.'],
+      ['Başka hiçbir şey', 'Hesap yok, istatistik yok, reklam yok.']
+    ]],
+    end: ['Yazmaya başlayın', 'Slashbeam yeni ve ücretli bir sertifikası yok. Bu yüzden Windows ilk açılışta uyarı gösterebilir: “Ek bilgi”yi, ardından “Yine de çalıştır”ı seçin. macOS bir kez izin vermenizi ister, sonraki sayfa nasıl yapılacağını gösterir.'],
+    privacy: {
+      name: 'Gizlilik',
+      description: 'Slashbeam’in ve bu sitenin hakkınızda bildikleri: neredeyse hiçbir şey.',
+      lead: 'Projeleriniz sizin bilgisayarınızda ve paylaştığınız kişilerdedir. Biz onları hiçbir zaman görmeyiz.',
+      more: [
+        ['Diğerleri neler görür', 'Sizinle aynı projede olanlar projenin dosyalarını, kendinize verdiğiniz adı ve internet adresinizi görür.'],
+        ['Sizin bağladıklarınız', 'Google Drive, OneDrive veya Dropbox’ta ortak bir klasör seçerseniz, değişiklikleriniz şifreli olarak oradan da geçer. Bir yapay zekâ asistanı bağlarsanız projelerinizi okuyabilir ve o zaman onu yapan şirketin kuralları geçerli olur.'],
+        ['Microsoft Store’daki uygulama', 'Güncellemeleriyle Microsoft ilgilenir, bu yüzden bu siteye yenilik sormaz. Oradaki her uygulamada olduğu gibi, Microsoft kimin indirdiğini bilir.'],
+        ['Bu site', 'Çerez ve istatistik kullanmaz. Siteyi GitHub yayınlar ve açtığınızda internet adresinizi görür.'],
+        ['Bize yazdığınız e-postalar', 'Onları yalnızca size yanıt vermek için kullanırız ve isterseniz sileriz.']
+      ],
+      since: 'Son değişiklik: 30 Aralık 2026.'
+    },
+    licences: 'Lisanslar',
+    support: {
+      name: 'Destek',
+      description: 'Slashbeam’i yapanlara nasıl ulaşırsınız ve en çok sorulanların yanıtları.',
+      heading: 'Bize yazın',
+      lead: 'Bir şey çalışmıyor mu, yoksa bir eksik mi var? Birkaç kelime yeter.',
+      write: 'E-posta yaz',
+      copy: 'Adresi kopyala',
+      copied: 'Kopyalandı',
+      mail: 'Ne yaptım:\n\n\nNe oldu:\n\n\nSürümüm (ayarlarda yazıyor):\n',
+      tips: ['Şunları bilmek işimize yarar', ['hemen öncesinde ne yaptığınız,', 'ne olduğu ve ne beklediğiniz,', 'sürümünüz: “{Settings}” bölümünün en altında yazar,', 'sorun PDF ile ilgiliyse LaTeX’in ne dediği: projenin menüsünde, “{Read everything LaTeX said}” altında.']],
+      open: ['Herkese açık yazmak ister misiniz?', 'GitHub’da başkaları da görüp katılabilir. Bunun için orada ücretsiz bir hesap gerekir. Özel bilgileri yazmayın.', 'GitHub’da sorunlar ve fikirler'],
+      answers: ['Belki yanıtı buradadır', [
+        ['Windows ilk açılışta uyarı veriyor', 'Slashbeam yeni ve Windows’a onu kimin yaptığını söyleyen ücretli bir sertifikası yok. “Ek bilgi”yi, ardından “Yine de çalıştır”ı seçin.'],
+        ['Mac’im uygulamayı açmıyor', 'Geliştiricisi Apple’a kayıtlı değil, bu yüzden Mac bir kez izin vermenizi ister. Açmayı reddettikten sonra Sistem Ayarları’nda Gizlilik ve Güvenlik bölümüne girin, Güvenlik kısmına inin ve “Yine de Aç”ı tıklayın.'],
+        ['Değişikliklerim diğerlerine ulaşmıyor', 'Değişiklikler doğrudan bir bilgisayardan diğerine gider. Bu yüzden ikisi de çevrimiçi olmalı ve Slashbeam çalışıyor olmalı, penceresi kapalı olsa bile. Şirket ağları gibi bazı ağlarda bilgisayarlar birbirine doğrudan ulaşamaz. O zaman “{Share}” penceresini açın ve “{Never online at the same time?}” altında ortak bir klasör seçin. Projedeki herkes bunu bir kez yapar.'],
+        ['Katılmak istedim ama bir şey olmuyor', 'Projeyi düzenleyebilen birinin sizi içeri alması gerekir. Bunun için ikiniz de çevrimiçi olmalısınız ve Slashbeam çalışmalı. O zamana kadar isteğiniz kendiliğinden tekrarlanır. Bekleyen projeye tıklarsanız ona e-posta da gönderebilirsiniz. Ağlarınız bağlantıya izin vermiyorsa Slashbeam bunu söyler. O zaman çoğu kez başka bir ağ işe yarar, örneğin telefonunuzun internet paylaşımı.'],
+        ['Dosyalarım nerede?', 'Normal bir klasörde. Slashbeam’de başlattıklarınız, belgelerinizdeki “Slashbeam” klasöründedir. Sonradan açtıklarınız ise olduğu yerde kalır. Projenin menüsündeki “{Show in folder}” sizi oraya götürür.'],
+        ['Yazdıklarımın bir kısmı kayboldu', 'Ctrl+Z son yaptığınızı geri alır. Daha eskisi için projenin menüsünde “{Earlier versions…}” vardır. Silinen dosyalar Geri Dönüşüm Kutusu’ndadır.'],
+        ['LaTeX bir yazı tipini veya paketi bulamıyor', 'Paketler, çevrimiçi olduğunuz anda kendiliğinden gelir. Yazı tipi için dosyalarınızın yanındaki + işaretine tıklayın ve “{Add a font…}” seçeneğini seçin.'],
+        ['Program başlatıp başlatamayacağını soruyor', 'minted gibi bazı paketler başka programlara ihtiyaç duyar. Ama o zaman metin, bilgisayarınızdaki her programı başlatabilir. Yalnızca projede yazan herkese güveniyorsanız izin verin.'],
+        ['Yeni sürümü nasıl alırım?', 'Slashbeam günde bir kez bakar ve yeni sürüm varsa bir düğme gösterir. Windows’ta ona tıklamanız yeter. Düğme sizi bu siteye getirirse, yeni sürümü buradan indirip eskisinin üzerine kurun. Projelerinize dokunulmaz.']
+      ]]
+    },
+    join: {
+      title: 'Bir LaTeX projesine davet',
+      named: '“{}” projesine davetlisiniz',
+      unnamed: 'Bir projeye davetlisiniz',
+      lead: 'Biri sizinle Slashbeam’de bir LaTeX belgesi yazmak istiyor.',
+      get: ['Slashbeam’i indirin', 'Henüz yoksa. Ücretsizdir ve hesap gerekmez.'],
+      open: ['Daveti açın', 'Tarayıcınız Slashbeam’i açıp açamayacağını sorar. Açılınca “Join”i seçin.'],
+      button: 'Slashbeam’de aç',
+      stuck: 'Bir şey olmuyor mu? Daveti kopyalayın ve Slashbeam’de “Join”i seçin.',
+      copy: 'Daveti kopyala',
+      copied: 'Kopyalandı',
+      phone: 'Slashbeam, Windows veya macOS yüklü bilgisayarlarda çalışır. Bu daveti kendinize gönderin ve orada açın.',
+      secret: 'Bu bağlantıyla yalnızca katılma isteği gönderilebilir. # işaretinden sonrası tarayıcınızda kalır, bu site onu hiçbir zaman görmez.',
+      broken: 'Bu davet eksik',
+      again: 'Bağlantıyı yeniden isteyin ve tamamını kopyalayın.'
+    },
+    missing: ['Burada bir şey yok', 'Başa dön']
   }
 }
 

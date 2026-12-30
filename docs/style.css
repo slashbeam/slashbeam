@@ -3,6 +3,7 @@
 @font-face { font-family: 'Hanken Grotesk'; src: url('fonts/hanken-grotesk.woff2'); font-weight: 100 900; font-display: swap; unicode-range: U+0-FF, U+131, U+152-153, U+2000-206F, U+20AC, U+2212; }
 @font-face { font-family: 'Hanken Grotesk'; src: url('fonts/hanken-grotesk-ext.woff2'); font-weight: 100 900; font-display: swap; unicode-range: U+100-130, U+132-151, U+154-2AF, U+1E00-1EFF; }
 @font-face { font-family: 'Commit Mono'; src: url('fonts/commit-mono.woff2'); font-display: swap; }
+@font-face { font-family: 'Commit Mono'; src: url('fonts/commit-mono-ext.woff2'); font-display: swap; unicode-range: U+11E-11F, U+130, U+15E-15F; }
 @font-face { font-family: 'Latin Modern Title'; src: url('fonts/latin-modern-17.woff2'); font-display: swap; }
 @font-face { font-family: 'Latin Modern'; src: url('fonts/latin-modern-12.woff2'); font-display: swap; }
 @font-face { font-family: Amiri; src: url('fonts/amiri.woff2'); font-display: swap; unicode-range: U+600-6FF; }
@@ -312,7 +313,11 @@ details p { max-width: 36em; padding: 0 44px 26px 0; color: var(--soft); font-si
   header { gap: 12px; }
   .sheet .help { display: none; } /* it's at the end of the page, too */
   .sheet nav { margin-inline-start: auto; }
+  header nav [aria-current] { display: none; } /* there isn't room for the one that is open already */
+  :lang(tr) .headline { font-size: 8.4vw; }
 }
+
+@media (max-width: 360px) { header nav { gap: 10px; font-size: 13px; } }
 
 /* Where the first screen is small, what a computer needs is only said at the end of the page. */
 @media (max-height: 700px), (max-width: 600px) and (max-height: 740px) { .hero .one > span { display: none; } }

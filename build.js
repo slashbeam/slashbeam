@@ -25,10 +25,10 @@ const DOWNLOAD = `${GITHUB}/releases/latest/download/Slashbeam-Setup.exe`
 const DOWNLOADS = ['arm64', 'x64'].map(chip => `${GITHUB}/releases/latest/download/Slashbeam-${chip}.dmg`) // for the Mac: Apple’s chips, and Intel’s
 const EMAIL = 'support@slashbeam.com' // the company that the domain is from forwards what arrives there
 // The addresses of the pages on the site
-const HOME = { en: '', fr: 'fr', ar: 'ar' }
-const SUPPORT = { en: 'support', fr: 'support-fr', ar: 'support-ar' }
-const MAC = { en: 'mac', fr: 'mac-fr', ar: 'mac-ar' }
-const PRIVACY = { en: 'privacy', fr: 'privacy-fr', ar: 'privacy-ar' }
+const HOME = { en: '', fr: 'fr', ar: 'ar', tr: 'tr' }
+const SUPPORT = { en: 'support', fr: 'support-fr', ar: 'support-ar', tr: 'support-tr' }
+const MAC = { en: 'mac', fr: 'mac-fr', ar: 'mac-ar', tr: 'mac-tr' }
+const PRIVACY = { en: 'privacy', fr: 'privacy-fr', ar: 'privacy-ar', tr: 'privacy-tr' }
 
 const escape = text => text.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('"', '&quot;')
 /** LaTeX as LaTeX writes it, and other names so that they stay in one piece between Arabic letters. */
@@ -37,7 +37,7 @@ const plain = (text, language) => language === 'ar' ? escape(text).replace(/#|[A
 
 /** Fills in what a button in the app is called, as in {Share}, so that the help says the same as the app. */
 const labels = (text, language) => text.replace(/\{([^{}]+)\}/g, (_, label) => {
-  const words = { fr, ar, en: { [label]: fr[label] && label } }[language]
+  const words = { fr, ar }[language] ?? { [label]: fr[label] && label } // the app has no Turkish yet
   if (typeof words[label] !== 'string') throw new Error(`The app has no button called “${label}”.`)
   return words[label]
 })
@@ -136,6 +136,7 @@ const figures = {
 
 /** The picture of the app. On a phone, it's there as two parts of it, the text and the finished page. Otherwise the first one is the whole. */
 function shot (part, language, alt) {
+  if (language === 'tr') language = 'en'
   const files = mode => `srcset="images/app-${language}${mode}.webp 1360w, images/app-${language}${mode}@2x.webp 2720w" sizes="(max-width: 600px) 207vw, (max-width: 1400px) 92vw, 1280px"`
   return `<picture class="${part}">
 <source media="(prefers-color-scheme: dark)" ${files('-dark')}>
@@ -159,7 +160,7 @@ function page (language) {
     operatingSystem: 'Windows 10, Windows 11, macOS 13',
     softwareVersion: VERSION,
     downloadUrl: [DOWNLOAD, ...DOWNLOADS],
-    inLanguage: Object.keys(texts),
+    inLanguage: ['en', 'fr', 'ar'], // those of the app
     offers: { '@type': 'Offer', price: 0, priceCurrency: 'USD' }
   }
   return `${head({ language, title, description, files: HOME, script: 'beam.js', facts: [site, app] })}<body>
