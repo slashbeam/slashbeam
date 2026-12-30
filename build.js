@@ -85,11 +85,16 @@ const words = list => list.map(word => {
 const FORMULA = String.raw`\int_{-\infty}^{\infty} e^{-x^2}\,dx = \sqrt{\pi}`
 const colour = source => escape(source).replace(/\\[a-zA-Z]+|\\[^a-zA-Z]/g, command => `<em>${command}</em>`)
 
+/** Signs that drift behind the text: the command in the dark, and what LaTeX makes of it in the light. Their places are in style.css. */
+const SIGNS = ['int', 'sum', 'pi', 'sqrt', 'infty', 'nabla', 'partial', 'alpha', 'tau']
+const signs = `<div class="signs" aria-hidden="true">${SIGNS.map(name => `<span><i class="tex">\\${name}</i><svg class="set"><use href="images/signs.svg#${name}"/></svg></span>`).join('')}</div>`
+
 function sheet (kind, language) {
   const { headline, lead } = texts[language]
   const isCopy = kind === 'source'
   const [tag, hidden] = isCopy ? ['p', ' tabindex="-1"'] : ['h1', '']
   return `<div class="sheet ${kind}"${isCopy ? ' aria-hidden="true"' : ''}>
+${signs}
 <header>${logo}<a class="help" href="${SUPPORT[language]}"${hidden}>${plain(texts[language].support.name, language)}</a>${languages(language, HOME, hidden)}</header>
 <div class="text">
 <p class="line"><span class="tex"><em>\\title</em>{</span></p>
