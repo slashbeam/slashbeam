@@ -57,13 +57,15 @@ const head = ({ language, title, description, files, script, robots, facts }) =>
 <title>${escape(title)}</title>
 <meta name="description" content="${escape(description)}">
 ${robots ? '<meta name="robots" content="noindex">' : `<link rel="canonical" href="${SITE}/${files[language]}">
-${Object.entries(files).map(([other, path]) => `<link rel="alternate" hreflang="${other}" href="${SITE}/${path}">`).join('\n')}`}
+${Object.entries(files).map(([other, path]) => `<link rel="alternate" hreflang="${other}" href="${SITE}/${path}">`).join('\n')}
+<link rel="alternate" hreflang="x-default" href="${SITE}/${files.en}">`}
 <meta property="og:type" content="website">
 <meta property="og:title" content="${escape(title)}">
 <meta property="og:description" content="${escape(description)}">
 <meta property="og:image" content="${SITE}/images/preview.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#1a1918">
+<link rel="icon" href="favicon.ico" sizes="48x48">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="images/icon.png">
 <link rel="preload" href="fonts/hanken-grotesk.woff2" as="font" type="font/woff2" crossorigin>
@@ -145,7 +147,8 @@ function page (language) {
   const text = texts[language]
   const say = part => plain(part, language)
   const { title, description, slider, picture, caption, parts, leaving, end } = text
-  const facts = { // for search engines
+  const site = { '@context': 'https://schema.org', '@type': 'WebSite', name: 'Slashbeam', url: `${SITE}/` } // the name that Google shows
+  const app = {
     '@context': 'https://schema.org',
     '@type': 'SoftwareApplication',
     name: 'Slashbeam',
@@ -159,7 +162,7 @@ function page (language) {
     inLanguage: Object.keys(texts),
     offers: { '@type': 'Offer', price: 0, priceCurrency: 'USD' }
   }
-  return `${head({ language, title, description, files: HOME, script: 'beam.js', facts })}<body>
+  return `${head({ language, title, description, files: HOME, script: 'beam.js', facts: [site, app] })}<body>
 <main>
 <section class="hero">
 <div class="stage">
