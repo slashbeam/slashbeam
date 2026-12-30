@@ -67,7 +67,7 @@ ${Object.entries(files).map(([other, path]) => `<link rel="alternate" hreflang="
 <meta name="theme-color" content="#1a1918">
 <link rel="icon" href="favicon.ico" sizes="48x48">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="images/icon.png">
+<link rel="apple-touch-icon" href="images/touch-icon.png">
 <link rel="preload" href="fonts/hanken-grotesk.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
 <script src="${script}" defer></script>${facts ? `\n<script type="application/ld+json">${JSON.stringify(facts)}</script>` : ''}
