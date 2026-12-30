@@ -295,19 +295,34 @@ details p { max-width: 36em; padding: 0 44px 26px 0; color: var(--soft); font-si
   .join li .button { grid-area: 3 / 2; justify-self: start; margin: 14px 0 0; }
 }
 /* The app has the text on one side and the page on the other. Next to each other, both would be too small to read here. So the page
-   comes after the text, a bit on top of it. `at` is where each of them is in the picture, which is 1360 points wide. */
+   comes below the text. `at` and `from` are where each of them is in the picture, which is 1360 points wide. */
 @media (max-width: 600px) {
   .get { grid-template-columns: 1fr; }
   .hero { --block: 100%; }
   .hero .get { row-gap: 12px; }
   .app { width: var(--wide); }
-  .app picture { --at: 216; --size: 480; --high: 500; display: block; position: relative; overflow: hidden; width: 86%; aspect-ratio: var(--size) / var(--high); border-radius: 12px; box-shadow: 0 0 0 1px light-dark(rgb(20 20 20 / .1), rgb(255 255 255 / .12)), 0 24px 50px -12px light-dark(rgb(20 20 20 / .3), rgb(0 0 0 / .8)); }
-  .app .paper { --at: 721; --size: 601; --high: 522; display: block; width: 82%; margin-block: -24% 0; margin-inline: auto 0; }
-  [dir=rtl] .app picture { --at: 664; }
-  [dir=rtl] .app .paper { --at: 16; --size: 598; }
-  .app img { position: absolute; top: calc(-52 / var(--high) * 100%); left: calc(var(--at) / var(--size) * -100%); width: calc(1360 / var(--size) * 100%); max-width: none; border-radius: 0; box-shadow: none; }
+  .app picture { --at: 216; --from: 70; --size: 480; --high: 500; display: block; position: relative; overflow: hidden; aspect-ratio: var(--size) / var(--high); border-radius: 12px; box-shadow: 0 0 0 1px light-dark(rgb(20 20 20 / .1), rgb(255 255 255 / .12)), 0 24px 50px -12px light-dark(rgb(20 20 20 / .3), rgb(0 0 0 / .8)); }
+  .app .paper { --at: 721; --from: 52; --size: 601; --high: 522; display: block; margin-top: 14px; }
+  [dir=rtl] .app picture { --at: 664; --from: 86; }
+  [dir=rtl] .app .paper { --at: 16; --from: 52; --size: 598; --high: 552; }
+  .app img { position: absolute; top: calc(var(--from) / var(--high) * -100%); left: calc(var(--at) / var(--size) * -100%); width: calc(1360 / var(--size) * 100%); max-width: none; border-radius: 0; box-shadow: none; }
+
+  /* Everything starts at the same edge, and what stands below each other is as wide. */
+  .headline { margin-inline-start: 0; }
+  .hero .lead { word-spacing: .08em; }
+  .greeting [lang] { padding: 0; }
+  .end { align-items: flex-start; text-align: start; }
+  .end .get { width: 100%; }
+  .end img { margin-inline-start: -11px; } /* the picture has an empty edge */
+  .ways .button, .mac .chips .button { flex: 1 1 100%; justify-content: center; }
+  footer { display: grid; grid-template-columns: repeat(3, auto) 1fr; gap: 20px 22px; }
+  footer :is(.logo, nav) { grid-column: 1 / -1; justify-self: start; }
+  footer nav { gap: 22px; font-size: 15px; }
+  .join main { padding: 24px var(--edge) 60px; }
+  .join .logo { height: 19px; }
 }
 @media (max-width: 480px) {
+  header { gap: 12px; }
   .sheet .help { display: none; } /* it's at the end of the page, too */
   .sheet nav { margin-inline-start: auto; }
 }
