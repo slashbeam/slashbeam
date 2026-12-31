@@ -207,21 +207,28 @@ ${foot(language, HOME)}
 `
 }
 
-const foot = (language, files) => `<footer>${logo}${[[SUPPORT, 'support'], [PRIVACY, 'privacy']].map(([page, what]) => `<a href="${page[language]}">${plain(texts[language][what].name, language)}</a>`).join('')}<a href="licences.txt">${plain(texts[language].licences, language)}</a>${languages(language, files)}</footer>`
+const foot = (language, files) => `<footer>${logo}${[[SUPPORT, 'support'], [PRIVACY, 'privacy']].map(([page, what]) => `<a href="${page[language]}">${plain(texts[language][what].name, language)}</a>`).join('')}<a href="licences.txt">${plain(texts[language].licences, language)}</a><span dir="ltr">© 2026 Slashbeam</span>${languages(language, files)}</footer>`
+
+/** The address, and the two ways to use it. */
+function contact (language) {
+  const { write, copy, copied, mail } = texts[language].support
+  const say = part => plain(part, language)
+  const letter = `mailto:${EMAIL}?subject=Slashbeam&body=${encodeURIComponent(mail.replaceAll('\n', '\r\n'))}`
+  return `<p class="address"><a href="${escape(letter)}" dir="ltr">${EMAIL}</a></p>
+<p class="ways"><a class="button" href="${escape(letter)}">${say(write)}</a><button class="button plain" type="button" data-copy="${EMAIL}" data-copied="${escape(copied)}">${say(copy)}</button></p>`
+}
 
 /** How to reach somebody, and what to try before. */
 function support (language) {
-  const { name, description, heading, lead, write, copy, copied, mail, tips, open, answers } = texts[language].support
+  const { name, description, heading, lead, tips, open, answers } = texts[language].support
   const say = part => plain(labels(part, language), language)
-  const letter = `mailto:${EMAIL}?subject=Slashbeam&body=${encodeURIComponent(mail.replaceAll('\n', '\r\n'))}`
   return `${head({ language, title: `${name} – Slashbeam`, description, files: SUPPORT, script: 'support.js' })}<body class="support">
 <header><a href="${HOME[language] || '.'}" aria-label="Slashbeam">${logo}</a>${languages(language, SUPPORT)}</header>
 <main>
 <section class="write">
 <h1>${say(heading)}<span class="caret"></span></h1>
 <p class="lead">${say(lead)}</p>
-<p class="address"><a href="${escape(letter)}" dir="ltr">${EMAIL}</a></p>
-<p class="ways"><a class="button" href="${escape(letter)}">${say(write)}</a><button class="button plain" type="button" data-copy="${EMAIL}" data-copied="${escape(copied)}">${say(copy)}</button></p>
+${contact(language)}
 <h2>${say(tips[0])}</h2>
 <ul>${tips[1].map(tip => `<li>${say(tip)}</li>`).join('')}</ul>
 <h2>${say(open[0])}</h2>
@@ -249,7 +256,7 @@ function privacy (language) {
 <section>
 <h1>${say(name)}<span class="caret"></span></h1>
 <p class="lead">${say(lead)}</p>
-<p class="address"><a href="mailto:${EMAIL}?subject=Slashbeam" dir="ltr">${EMAIL}</a></p>
+${contact(language)}
 <p class="since">${say(since)}</p>
 </section>
 <section class="answers">
