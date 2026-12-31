@@ -212,7 +212,7 @@ ${foot(language, HOME)}
 `
 }
 
-const foot = (language, files) => `<footer>${logo}${[[SUPPORT, 'support'], [PRIVACY, 'privacy']].map(([page, what]) => `<a href="${page[language]}">${plain(texts[language][what].name, language)}</a>`).join('')}<a href="licences.txt">${plain(texts[language].licences, language)}</a><span dir="ltr">© 2026 Slashbeam</span>${languages(language, files)}</footer>`
+const foot = (language, files) => `<footer>${logo}${[[SUPPORT, 'support'], [PRIVACY, 'privacy']].map(([page, what]) => `<a href="${page[language]}">${plain(texts[language][what].name, language)}</a>`).join('')}<a href="licences.txt">${plain(texts[language].licences, language)}</a><span dir="ltr">© 2026<b> Slashbeam</b></span>${languages(language, files)}</footer>`
 
 /** The address, and the two ways to use it. */
 function contact (language) {
