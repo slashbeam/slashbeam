@@ -293,7 +293,11 @@ details p { max-width: 36em; padding: 0 44px 26px 0; color: var(--soft); font-si
   .writing { font-size: min(15px, 3.7vw); }
   .headline .word { margin-inline-end: .04em; }
   .formula .tex { font-size: min(11px, 2.3vw); }
-  footer nav { margin-inline-start: 0; }
+  footer { display: grid; grid-template-columns: repeat(3, auto) 1fr; gap: 18px 24px; }
+  footer :is(.logo, nav, span) { grid-column: 1 / -1; justify-self: start; }
+  footer .logo { margin-bottom: 8px; }
+  footer nav { margin: 0; gap: 24px; }
+  footer span { order: 1; margin-top: 8px; }
   .join li { grid-template-columns: 40px 1fr; }
   .join li .button { grid-area: 3 / 2; justify-self: start; margin: 14px 0 0; }
 }
