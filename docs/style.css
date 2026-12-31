@@ -214,6 +214,8 @@ dd { max-width: 34em; margin-top: 2px; color: var(--soft); }
 dl > div:last-child dt { color: var(--command); }
 
 /* And how to get it. */
+.leaving > p { max-width: 34em; color: var(--soft); font-size: clamp(18px, 1.45vw, 21px); }
+.apart + .leaving { margin-top: clamp(110px, 18vh, 190px); }
 .end { display: flex; flex-direction: column; align-items: center; gap: 26px; margin: clamp(120px, 23vh, 250px) auto 0; padding: 0 var(--edge); text-align: center; }
 .end h2, h1 { font-size: clamp(38px, 5.4vw, 76px); font-weight: 600; line-height: 1.1; letter-spacing: -.025em; }
 :is(.end h2, h1) .caret { height: 1.02em; margin-inline-start: .1em; vertical-align: -.16em; }

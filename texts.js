@@ -42,6 +42,7 @@ export default {
     people: ['Ana', 'Ben', 'Cleo'],
     writing: ['\\section{|Results|}', 'The way |the frequency rises|', 'tells us |how heavy| the two were.'],
     folder: ['Thesis', ['main.tex', 'just now'], ['references.bib', 'yesterday'], ['chapters/', 'on Monday'], ['figures/', 'last week'], ['main.pdf', 'just now']],
+    apart: ['Not online at the same time?', 'Everyone can keep writing offline. The changes come together by themselves once you’re both online with Slashbeam running. If that never happens, a shared folder in Google Drive, OneDrive or Dropbox passes them on, encrypted.'],
     leaving: ['What leaves your computer', [
       ['Your changes', 'Encrypted, and only to the people in the project.'],
       ['Your internet address', 'Computers find each other through Hyperswarm, a public network. It sees their addresses, but not who you are or what you write.'],
@@ -141,6 +142,7 @@ export default {
     people: ['Amélie', 'Yassine', 'Chloé'],
     writing: ['\\section{|Résultats|}', 'La façon dont |la fréquence monte|', 'révèle |la masse| des deux.'],
     folder: ['Mémoire', ['main.tex', 'à l’instant'], ['references.bib', 'hier'], ['chapitres/', 'lundi'], ['figures/', 'la semaine dernière'], ['main.pdf', 'à l’instant']],
+    apart: ['Jamais en ligne en même temps ?', 'Chacun peut continuer à écrire hors ligne. Les modifications se rejoignent d’elles-mêmes dès que vous êtes tous les deux en ligne avec Slashbeam en marche. Si cela n’arrive jamais, un dossier partagé dans Google Drive, OneDrive ou Dropbox les transmet, chiffrées.'],
     leaving: ['Ce qui quitte votre ordinateur', [
       ['Vos modifications', 'Chiffrées, et seulement vers les personnes du projet.'],
       ['Votre adresse internet', 'Les ordinateurs se trouvent grâce à Hyperswarm, un réseau public. Il voit leurs adresses, mais pas qui vous êtes ni ce que vous écrivez.'],
@@ -240,6 +242,7 @@ export default {
     people: ['سلمى', 'ياسين', 'هدى'],
     writing: ['\\section{|النتائج|}', 'طريقة |ارتفاع التردد|', 'تخبرنا |بكتلة| الثقبين.'],
     folder: ['الأطروحة', ['main.tex', 'الآن'], ['references.bib', 'أمس'], ['chapters/', 'يوم الاثنين'], ['figures/', 'الأسبوع الماضي'], ['main.pdf', 'الآن']],
+    apart: ['لا تتصلون في الوقت نفسه؟', 'يمكن لكل واحد أن يواصل الكتابة دون إنترنت. وتندمج التغييرات من تلقاء نفسها ما إن يتصل كلاكما بالإنترنت وSlashbeam يعمل. وإن لم يحدث ذلك أبدًا، ينقلها مجلد مشترك في Google Drive أو OneDrive أو Dropbox، مشفّرة.'],
     leaving: ['ما الذي يغادر حاسوبك', [
       ['تغييراتك', 'مشفّرة، وإلى من في المشروع فقط.'],
       ['عنوانك على الإنترنت', 'تجد الحواسيب بعضها عبر Hyperswarm، وهي شبكة عامة. ترى عناوينها، لكنها لا تعرف من أنت ولا ماذا تكتب.'],
@@ -339,6 +342,7 @@ export default {
     people: ['Elif', 'Mert', 'Zeynep'],
     writing: ['\\section{|Sonuçlar|}', 'Frekansın |nasıl arttığı|', 'bize |iki kütleyi| anlatır.'],
     folder: ['Tez', ['main.tex', 'az önce'], ['references.bib', 'dün'], ['bolumler/', 'pazartesi'], ['sekiller/', 'geçen hafta'], ['main.pdf', 'az önce']],
+    apart: ['Aynı anda çevrimiçi olamıyor musunuz?', 'Herkes çevrimdışıyken de yazmaya devam edebilir. İkiniz de çevrimiçi olduğunuzda ve Slashbeam çalışırken değişiklikler kendiliğinden birleşir. Bu hiç olmuyorsa Google Drive, OneDrive veya Dropbox’taki ortak bir klasör onları şifreli olarak iletir.'],
     leaving: ['Bilgisayarınızdan neler çıkar', [
       ['Değişiklikleriniz', 'Şifreli olarak, yalnızca projedeki kişilere.'],
       ['İnternet adresiniz', 'Bilgisayarlar birbirini herkese açık bir ağ olan Hyperswarm üzerinden bulur. Bu ağ adreslerini görür, ama kim olduğunuzu ve ne yazdığınızı görmez.'],

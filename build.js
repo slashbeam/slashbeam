@@ -147,7 +147,7 @@ function shot (part, language, alt) {
 function page (language) {
   const text = texts[language]
   const say = part => plain(part, language)
-  const { title, description, slider, picture, caption, parts, leaving, end } = text
+  const { title, description, slider, picture, caption, parts, apart, leaving, end } = text
   const site = { '@context': 'https://schema.org', '@type': 'WebSite', name: 'Slashbeam', url: `${SITE}/` } // the name that Google shows
   const app = {
     '@context': 'https://schema.org',
@@ -185,6 +185,11 @@ ${parts.map(([heading, body], i) => `<article>
 <h2>${say(heading)}</h2>
 <p>${say(body)}</p>
 </article>`).join('\n')}
+</section>
+
+<section class="leaving apart">
+<h2>${say(apart[0])}</h2>
+<p>${say(apart[1])}</p>
 </section>
 
 <section class="leaving">
