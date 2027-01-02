@@ -212,7 +212,7 @@ ${foot(language, HOME)}
 `
 }
 
-const foot = (language, files) => `<footer>${logo}${[[SUPPORT, 'support'], [PRIVACY, 'privacy']].map(([page, what]) => `<a href="${page[language]}">${plain(texts[language][what].name, language)}</a>`).join('')}<a href="licences.txt">${plain(texts[language].licences, language)}</a><span dir="ltr">© 2026<b> Slashbeam</b></span>${languages(language, files)}</footer>`
+const foot = (language, files) => `<footer>${logo}${[[SUPPORT, 'support'], [PRIVACY, 'privacy']].map(([page, what]) => `<a href="${page[language]}">${plain(texts[language][what].name, language)}</a>`).join('')}<span dir="ltr">© 2026<b> Slashbeam</b></span>${languages(language, files)}</footer>`
 
 /** The address, and the two ways to use it. */
 function contact (language) {
@@ -253,7 +253,7 @@ ${foot(language, SUPPORT)}
 
 /** What leaves the computer, with more about it than on the first page. The Microsoft Store wants to have such a page. */
 function privacy (language) {
-  const { leaving: [heading, leaving], privacy: { name, description, lead, more, since } } = texts[language]
+  const { leaving: [heading, leaving], privacy: { name, description, lead, more, since }, licences: [use, theirs] } = texts[language]
   const say = part => plain(part, language)
   return `${head({ language, title: `${name} – Slashbeam`, description, files: PRIVACY, script: 'support.js' })}<body class="support">
 <header><a href="${HOME[language] || '.'}" aria-label="Slashbeam">${logo}</a>${languages(language, PRIVACY)}</header>
@@ -269,6 +269,7 @@ ${contact(language)}
 <dl>
 ${[...leaving.slice(0, -1), ...more, leaving.at(-1)].map(([what, why]) => `<div><dt>${say(what)}</dt><dd>${say(why)}</dd></div>`).join('\n')}
 </dl>
+<p class="since">${say(use)} <a href="licences.txt">${say(theirs)}</a></p>
 </section>
 </main>
 ${foot(language, PRIVACY)}

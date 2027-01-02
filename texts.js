@@ -64,7 +64,7 @@ export default {
       ],
       since: 'Last changed on 30 December 2026.'
     },
-    licences: 'Licences',
+    licences: ['Slashbeam and this website use fonts and code that others give away for free.', 'Their licences'],
     support: {
       name: 'Support',
       description: 'How to reach the people behind Slashbeam, and answers to what is asked most.',
@@ -164,7 +164,7 @@ export default {
       ],
       since: 'Dernière modification : 30 décembre 2026.'
     },
-    licences: 'Licences',
+    licences: ['Slashbeam et ce site utilisent des polices et du code que d’autres offrent gratuitement.', 'Leurs licences'],
     support: {
       name: 'Aide',
       description: 'Comment joindre les auteurs de Slashbeam, et les réponses aux questions les plus fréquentes.',
@@ -264,7 +264,7 @@ export default {
       ],
       since: 'آخر تعديل: 30 ديسمبر 2026.'
     },
-    licences: 'التراخيص',
+    licences: ['يستخدم Slashbeam وهذا الموقع خطوطًا وبرمجيات يتيحها أصحابها مجانًا.', 'تراخيصها'],
     support: {
       name: 'المساعدة',
       description: 'كيف تتواصل مع صانعي Slashbeam، وإجابات عن أكثر الأسئلة شيوعًا.',
@@ -364,7 +364,7 @@ export default {
       ],
       since: 'Son değişiklik: 30 Aralık 2026.'
     },
-    licences: 'Lisanslar',
+    licences: ['Slashbeam ve bu site, başkalarının ücretsiz sunduğu yazı tiplerini ve kodları kullanıyor.', 'Lisansları'],
     support: {
       name: 'Destek',
       description: 'Slashbeam’i yapanlara nasıl ulaşırsınız ve en çok sorulanların yanıtları.',
